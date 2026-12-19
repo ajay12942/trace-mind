@@ -4,12 +4,14 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+fossology_mcp/
 
 # Env / secrets
 .env
 
 # trace-mind generated output
 mindmap.md
+wireframe.html
 
 # OS / editor
 .DS_Store

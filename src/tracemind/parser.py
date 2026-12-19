@@ -36,7 +36,10 @@ def _walk(node, source: bytes, current_func: str | None, filename: str,
         fname = source[name_node.start_byte : name_node.end_byte].decode()
         node_id = f"{filename}:{fname}"
         line = node.start_point[0] + 1
-        graph.add_node(node_id, file=filename, func=fname, line=line)
+        end_line = node.end_point[0] + 1
+        code = source[node.start_byte : node.end_byte].decode()
+        graph.add_node(node_id, file=filename, func=fname, line=line,
+                       end_line=end_line, code=code)
         defs[fname] = node_id
         for child in node.children:
             _walk(child, source, node_id, filename, graph, defs, calls)
