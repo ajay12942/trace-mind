@@ -1,0 +1,183 @@
+{
+  "edges": [
+    {
+      "count": 2,
+      "from": "python:app/main.py",
+      "id": "calls|python:app/main.py|python:app/models.py",
+      "kind": "calls",
+      "provenance": {
+        "inferred": 1,
+        "observed": 0,
+        "static": 1
+      },
+      "style": "mixed",
+      "to": "python:app/models.py",
+      "underlying": [
+        {
+          "edge_id": "e:9128a413f6c0",
+          "from": "python:app/main.py::build_report",
+          "kind": "calls",
+          "provenance": "static",
+          "site": {
+            "file": "app/main.py",
+            "line": 11
+          },
+          "to": "python:app/models.py::Circle"
+        },
+        {
+          "callee": "circle.describe",
+          "edge_id": "e:b5ec58eb3d99",
+          "from": "python:app/main.py::build_report",
+          "kind": "calls",
+          "provenance": "inferred",
+          "reason": "receiver_type_from_assignment",
+          "site": {
+            "file": "app/main.py",
+            "line": 12
+          },
+          "to": "python:app/models.py::Circle.describe"
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "from": "python:app/main.py",
+      "id": "imports|python:app/main.py|python:app/models.py",
+      "kind": "imports",
+      "provenance": {
+        "inferred": 0,
+        "observed": 0,
+        "static": 1
+      },
+      "style": "static",
+      "to": "python:app/models.py",
+      "underlying": [
+        {
+          "edge_id": "e:86c5b435721a",
+          "from": "python:app/main.py",
+          "kind": "imports",
+          "provenance": "static",
+          "site": {
+            "file": "app/main.py",
+            "line": 6
+          },
+          "to": "python:app/models.py"
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "from": "python:app/main.py",
+      "id": "calls|python:app/main.py|python:app/utils.py",
+      "kind": "calls",
+      "provenance": {
+        "inferred": 0,
+        "observed": 0,
+        "static": 1
+      },
+      "style": "static",
+      "to": "python:app/utils.py",
+      "underlying": [
+        {
+          "edge_id": "e:e6f83ccba9f8",
+          "from": "python:app/main.py::build_report",
+          "kind": "calls",
+          "provenance": "static",
+          "site": {
+            "file": "app/main.py",
+            "line": 12
+          },
+          "to": "python:app/utils.py::slugify"
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "from": "python:app/main.py",
+      "id": "imports|python:app/main.py|python:app/utils.py",
+      "kind": "imports",
+      "provenance": {
+        "inferred": 0,
+        "observed": 0,
+        "static": 1
+      },
+      "style": "static",
+      "to": "python:app/utils.py",
+      "underlying": [
+        {
+          "edge_id": "e:1f216de752e7",
+          "from": "python:app/main.py",
+          "kind": "imports",
+          "provenance": "static",
+          "site": {
+            "file": "app/main.py",
+            "line": 7
+          },
+          "to": "python:app/utils.py"
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "from": "python:tests/test_utils.py",
+      "id": "calls|python:tests/test_utils.py|python:app/utils.py",
+      "kind": "calls",
+      "provenance": {
+        "inferred": 0,
+        "observed": 0,
+        "static": 1
+      },
+      "style": "static",
+      "to": "python:app/utils.py",
+      "underlying": [
+        {
+          "edge_id": "e:a412283c4872",
+          "from": "python:tests/test_utils.py::test_slugify",
+          "kind": "calls",
+          "provenance": "static",
+          "site": {
+            "file": "tests/test_utils.py",
+            "line": 5
+          },
+          "to": "python:app/utils.py::slugify"
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "from": "python:tests/test_utils.py",
+      "id": "imports|python:tests/test_utils.py|python:app/utils.py",
+      "kind": "imports",
+      "provenance": {
+        "inferred": 0,
+        "observed": 0,
+        "static": 1
+      },
+      "style": "static",
+      "to": "python:app/utils.py",
+      "underlying": [
+        {
+          "edge_id": "e:c3d5f3df021e",
+          "from": "python:tests/test_utils.py",
+          "kind": "imports",
+          "provenance": "static",
+          "site": {
+            "file": "tests/test_utils.py",
+            "line": 1
+          },
+          "to": "python:app/utils.py"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "aggregated_edges": 6,
+    "dropped": {
+      "contains": 12,
+      "external_target": 14,
+      "outside_any_file": 0,
+      "same_file": 6
+    },
+    "underlying_edges": 7
+  }
+}

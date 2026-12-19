@@ -1,0 +1,26 @@
+[package]
+name = "codemind-server"
+version = "0.2.0"
+edition = "2021"
+description = "Read-only local API and static file server for the CodeMind workspace"
+publish = false
+
+[[bin]]
+name = "codemind-server"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "sync"] }
+tower-http = { version = "0.6", features = ["fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1_smol = "1"
+clap = { version = "4", features = ["derive"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

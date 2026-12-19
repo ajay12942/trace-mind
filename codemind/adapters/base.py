@@ -20,6 +20,7 @@ Contract for every adapter:
 
 from __future__ import annotations
 
+import stat
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -103,6 +104,20 @@ class LanguageAdapter(ABC):
         """Return ``{node_id: reason}`` for entry points (e.g. 'main_block', 'test')."""
 
 
+_FILE_ATTRIBUTE_REPARSE_POINT = 0x400
+
+
+def _is_link(p: Path) -> bool:
+    """Symlinks and Windows junctions/reparse points (is_symlink misses junctions)."""
+    try:
+        st = p.lstat()
+    except OSError:
+        return True
+    if stat.S_ISLNK(st.st_mode):
+        return True
+    return bool(getattr(st, "st_file_attributes", 0) & _FILE_ATTRIBUTE_REPARSE_POINT)
+
+
 def walk_files(
     root: Path,
     suffixes: Iterable[str],
@@ -127,7 +142,7 @@ def walk_files(
         except OSError:
             continue
         for p in entries:
-            if p.is_symlink():
+            if _is_link(p):
                 continue
             if p.is_dir():
                 if (

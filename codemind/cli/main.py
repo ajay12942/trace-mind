@@ -25,6 +25,10 @@ def _parser() -> argparse.ArgumentParser:
     a.add_argument("path", nargs="?", default=".", help="Repository root (default: current directory).")
     a.add_argument("--json", action="store_true", help="Emit JSON (the only format in this version; default).")
     a.add_argument("-o", "--output", help="Write the graph to this file (default: stdout).")
+    s = sub.add_parser("start", help="Analyse a repository and open the local workspace.")
+    s.add_argument("path", nargs="?", default=".", help="Repository root (default: current directory).")
+    s.add_argument("--port", type=int, default=0, help="Port on 127.0.0.1 (default: a free port).")
+    s.add_argument("--no-open", action="store_true", help="Do not open a browser.")
     return p
 
 
@@ -83,6 +87,14 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     if args.command == "analyze":
         return analyze(args.path, args.output)
+    if args.command == "start":
+        from codemind.cli.start import StartError, start
+
+        try:
+            return start(args.path, args.port, not args.no_open)
+        except StartError as exc:
+            _err(str(exc))
+            return exc.code
     return EXIT_USAGE  # pragma: no cover
 
 

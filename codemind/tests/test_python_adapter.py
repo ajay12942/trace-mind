@@ -196,6 +196,35 @@ def test_skips_ignored_directories(tmp_path):
     assert [f.rel_path for f in PythonAdapter().detect(tmp_path)] == ["keep.py"]
 
 
+def test_does_not_follow_links_out_of_root(tmp_path):
+    import os
+
+    root, outside = tmp_path / "proj", tmp_path / "outside"
+    root.mkdir()
+    outside.mkdir()
+    (root / "keep.py").write_text("x = 1\n")
+    (outside / "secret.py").write_text("y = 2\n")
+    made = False
+    try:
+        os.symlink(outside, root / "sym", target_is_directory=True)
+        made = True
+    except (OSError, NotImplementedError):
+        pass
+    if os.name == "nt":
+        import _winapi
+
+        try:
+            _winapi.CreateJunction(str(outside), str(root / "junction"))
+            made = True
+        except OSError:
+            pass
+    if not made:
+        import pytest
+
+        pytest.skip("cannot create links on this machine")
+    assert [f.rel_path for f in PythonAdapter().detect(root)] == ["keep.py"]
+
+
 def test_syntax_errors_do_not_crash(tree):
     doc = tree({"bad.py": "def ok():\n    pass\n\ndef broken(:\n    pass\n"})
     assert node(doc, "python:bad.py")["metadata"]["parse_error"] is True
