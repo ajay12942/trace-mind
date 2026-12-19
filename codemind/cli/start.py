@@ -80,13 +80,21 @@ class Server:
                 self.process.wait(timeout=5)
 
 
-def launch_server(root: Path, graph_path: Path, port: int = 0, static_dir: Path | None = STATIC_DIR) -> Server:
+def launch_server(root: Path, graph_path: Path, port: int = 0, static_dir: Path | None = STATIC_DIR,
+                  engine: bool = True) -> Server:
     binary = find_server_binary()
     cmd = [str(binary), "--graph", str(graph_path), "--root", str(root), "--port", str(port), "--exit-on-stdin-eof"]
     if static_dir is not None:
         cmd += ["--static-dir", str(static_dir)]
+    env = os.environ.copy()
+    if engine:
+        # The context engine worker runs in this same interpreter, importing this same codemind package.
+        cmd += ["--engine-python", sys.executable]
+        env["PYTHONPATH"] = os.pathsep.join(p for p in (str(PACKAGE_DIR.parent), env.get("PYTHONPATH", "")) if p)
+        env["PYTHONIOENCODING"] = "utf-8"
     proc = subprocess.Popen(
-        cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8"
+        cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8",
+        env=env,
     )
     lines: queue.Queue[str | None] = queue.Queue()
 

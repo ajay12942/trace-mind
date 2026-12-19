@@ -88,7 +88,7 @@ def expected_projection(doc):
     nodes = {n["id"]: n for n in doc["nodes"]}
     groups = defaultdict(set)
     for e in doc["edges"]:
-        if e["kind"] == "contains":
+        if e["kind"] in ("contains", "reads"):  # reads: context overlay only, never on the map
             continue
         a, b = nodes[e["from"]], nodes[e["to"]]
         if a["kind"] == "external" or b["kind"] == "external" or a["file"] == b["file"]:
@@ -107,7 +107,7 @@ def check_conservation(fe, doc):
         assert sum(e["provenance"].values()) == e["count"]
         all_static = e["provenance"]["static"] == e["count"]
         assert (e["style"] == "static") == all_static
-    non_contains = sum(1 for e in doc["edges"] if e["kind"] != "contains")
+    non_contains = sum(1 for e in doc["edges"] if e["kind"] not in ("contains", "reads"))
     d = fe["totals"]["dropped"]
     assert fe["totals"]["underlying_edges"] + d["external_target"] + d["same_file"] + d["outside_any_file"] == non_contains
     assert fe["totals"]["underlying_edges"] == sum(e["count"] for e in fe["edges"])

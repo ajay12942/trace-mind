@@ -5,6 +5,7 @@
 //! stdout once ready, and stops on Ctrl-C or when stdin closes.
 
 mod api;
+mod engine;
 mod graph;
 mod source;
 
@@ -34,6 +35,10 @@ struct Args {
     /// Shut down when stdin reaches EOF (set by `codemind start`).
     #[arg(long)]
     exit_on_stdin_eof: bool,
+    /// Python interpreter that runs the context engine worker (Phase 3).
+    /// Without it, context routes answer 503 and the rest of the API works.
+    #[arg(long)]
+    engine_python: Option<PathBuf>,
 }
 
 fn fail(msg: String) -> ExitCode {
@@ -66,7 +71,11 @@ async fn main() -> ExitCode {
         Ok(a) => a,
         Err(e) => return fail(format!("cannot read bound address: {e}")),
     };
-    let state = Arc::new(api::AppState::new(graph, root, addr.port()));
+    let engine = match &args.engine_python {
+        Some(py) => engine::Engine::start(py, &args.graph),
+        None => engine::Engine::disabled("context engine not configured (start the server with --engine-python)"),
+    };
+    let state = Arc::new(api::AppState::new(graph, root, addr.port(), engine));
     let app = api::router(state, args.static_dir);
 
     println!("CODEMIND_LISTENING {addr}");

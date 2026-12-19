@@ -5,6 +5,7 @@ import { MarkerType } from '@xyflow/react';
 
 import type { GraphIndex } from './model';
 import type { Projection, ViewState } from './projection';
+import type { NodeMark } from '../context/overlay';
 import type { AggregatedEdge, GNode, RuntimeStatus } from './types';
 
 export type MapNodeType = 'file' | 'fileGroup' | 'classGroup' | 'symbol';
@@ -20,6 +21,8 @@ export type MapNodeData = {
   counts: { functions: number; classes: number } | null;
   /** Extension point for the runtime overlay; always undefined in Phase 2. */
   status?: RuntimeStatus;
+  /** Phase 3 context overlay (error mapping certainty, slice membership); set by App. */
+  ctx?: NodeMark;
   [key: string]: unknown;
 };
 

@@ -314,6 +314,11 @@ impl Graph {
                 agg.dropped_contains += 1;
                 continue;
             }
+            if e.kind == "reads" {
+                // Context-engine relationship (function -> constant/import): never drawn on the map.
+                agg.dropped_reads += 1;
+                continue;
+            }
             let (a, b) = (self.by_id[&e.from], self.by_id[&e.to]);
             if self.doc.nodes[b].kind == "external" || self.doc.nodes[a].kind == "external" {
                 agg.dropped_external += 1;
@@ -385,6 +390,7 @@ pub struct Aggregation {
     pub edges: Vec<AggregatedEdge>,
     pub underlying_total: usize,
     pub dropped_contains: usize,
+    pub dropped_reads: usize,
     pub dropped_external: usize,
     pub dropped_internal: usize,
     pub dropped_hidden: usize,
@@ -397,6 +403,7 @@ impl Aggregation {
             "underlying_edges": self.underlying_total,
             "dropped": {
                 "contains": self.dropped_contains,
+                "reads": self.dropped_reads,
                 "external_target": self.dropped_external,
                 "same_file": self.dropped_internal,
                 "outside_any_file": self.dropped_hidden,

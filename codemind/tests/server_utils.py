@@ -65,6 +65,18 @@ class Client:
         status, body = self.request(path, **kw)
         return status, json.loads(body) if body else {}
 
+    def post(self, path: str, body, headers: dict | None = None, raw: bytes | None = None) -> tuple[int, dict]:
+        data = raw if raw is not None else json.dumps(body).encode("utf-8")
+        h = {"Content-Type": "application/json", **(headers or {})}
+        req = urllib.request.Request(self.base + path, data=data, method="POST", headers=h)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                out = resp.read()
+                return resp.status, json.loads(out) if out else {}
+        except urllib.error.HTTPError as err:
+            out = err.read()
+            return err.code, json.loads(out) if out else {}
+
 
 def q(node_id: str) -> str:
     return urllib.request.quote(node_id, safe="")

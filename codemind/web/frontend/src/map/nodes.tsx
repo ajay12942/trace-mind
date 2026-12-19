@@ -28,6 +28,14 @@ function StatusBadge({ status }: { status?: RuntimeStatus }) {
   return status ? <span className={`cm-status cm-status-${status}`}>{status.replace('_', ' ')}</span> : null;
 }
 
+/** Phase 3: certainty of an error mapping on this node (candidates are styled as candidates). */
+function CtxBadge({ data }: { data: MapNode["data"] }) {
+  const c = data.ctx?.certainty;
+  if (c) return <span className={`cm-cert cm-cert-${c}`} data-certainty={c} title={`Error mapping: ${c}`}>{c}</span>;
+  if (data.ctx?.contains) return <span className="cm-cert cm-cert-contains" title="Contains mapped functions">mapped inside</span>;
+  return null;
+}
+
 function EntryBadge({ on }: { on: boolean }) {
   return on ? <span className="cm-entry" title="Entry point">entry</span> : null;
 }
@@ -48,6 +56,7 @@ export const FileNode = memo(function FileNode({ id, data, selected }: NodeProps
         <span className="cm-kind cm-kind-file">file</span>
         <span className="cm-name">{data.label}</span>
         <EntryBadge on={data.entry} />
+        <CtxBadge data={data} />
         <StatusBadge status={data.status} />
         {(() => {
           const empty = !!data.counts && data.counts.functions + data.counts.classes === 0;
@@ -77,6 +86,7 @@ export const FileGroupNode = memo(function FileGroupNode({ id, data, selected }:
         <span className="cm-name">{data.label}</span>
         <span className="cm-dir">{data.sublabel}</span>
         <EntryBadge on={data.entry} />
+        <CtxBadge data={data} />
         {data.expanded ? (
           <button className="cm-btn nodrag nopan" title="Collapse file" aria-label={`Collapse ${data.label}`}
             onClick={stop(() => actions.toggleFile(id))}>−</button>
@@ -98,6 +108,7 @@ export const ClassGroupNode = memo(function ClassGroupNode({ id, data, selected 
         <span className="cm-kind cm-kind-class">class</span>
         <span className="cm-name">{data.label}</span>
         <EntryBadge on={data.entry} />
+        <CtxBadge data={data} />
         <button className={`cm-btn nodrag nopan${data.focused ? ' is-on' : ''}`} title="Show direct callers and callees"
           onClick={stop(() => actions.toggleFocus(id))}>⇄</button>
       </div>
@@ -119,6 +130,7 @@ export const SymbolNode = memo(function SymbolNode({ id, data, selected }: NodeP
         <span className={`cm-kind cm-kind-${kind}`}>{kind === 'function' ? 'fn' : kind}</span>
         <span className="cm-name">{data.label}</span>
         <EntryBadge on={data.entry} />
+        <CtxBadge data={data} />
         <StatusBadge status={data.status} />
         <button className={`cm-btn nodrag nopan${data.focused ? ' is-on' : ''}`}
           title={data.focused ? 'Hide callers and callees' : 'Show direct callers and callees'}

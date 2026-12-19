@@ -28,6 +28,7 @@ export interface ViewState {
 
 export interface Dropped {
   contains: number;
+  reads: number;
   external_target: number;
   same_node: number;
   hidden: number;
@@ -126,11 +127,12 @@ export function styleOf(prov: Record<Provenance, number>, count: number): EdgeSt
 }
 
 export function aggregate(g: GraphIndex, visible: Set<string>, provenance: Set<Provenance> = ALL_PROVENANCE()) {
-  const dropped: Dropped = { contains: 0, external_target: 0, same_node: 0, hidden: 0, filtered_provenance: 0 };
+  const dropped: Dropped = { contains: 0, reads: 0, external_target: 0, same_node: 0, hidden: 0, filtered_provenance: 0 };
   const groups = new Map<string, { kind: string; from: string; to: string; idx: number[] }>();
   for (const i of g.liveEdges) {
     const e = g.doc.edges[i];
     if (e.kind === 'contains') { dropped.contains++; continue; }
+    if (e.kind === 'reads') { dropped.reads++; continue; } // context overlay only, never drawn on the map
     if (g.node(e.to)!.kind === 'external' || g.node(e.from)!.kind === 'external') { dropped.external_target++; continue; }
     if (!provenance.has(e.provenance)) { dropped.filtered_provenance++; continue; }
     const a = nearestVisible(g, e.from, visible);

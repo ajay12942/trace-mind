@@ -74,6 +74,18 @@ class ImportRef:
     module: str
     level: int
     names: list[str | None]  # None: plain "import module"
+    aliases: list[str | None] = field(default_factory=list)  # name bound per entry of ``names`` (None for "*")
+    end_line: int = 0  # last line of the statement (multi-line "from x import (...)")
+
+
+@dataclass
+class NameRef:
+    """A name loaded (read) by code owned by ``owner``; resolved into ``reads`` edges."""
+
+    scope: int
+    owner: str
+    name: str
+    line: int
 
 
 @dataclass
@@ -92,6 +104,8 @@ class FileRefs:
     calls: list[CallRef]
     imports: list[ImportRef]
     classes: dict[str, ClassInfo]
+    names: list[NameRef] = field(default_factory=list)
+    import_binds: dict[str, list[int]] = field(default_factory=dict)  # module-scope name -> import lines
 
 
 # --------------------------------------------------------------------------- helpers
@@ -263,6 +277,53 @@ def _value_binding(right: TSNode | None) -> tuple:
 _MAIN_CHECKS = {'__name__=="__main__"', "__name__=='__main__'", '"__main__"==__name__', "'__main__'==__name__"}
 
 
+def _same(a: TSNode | None, b: TSNode) -> bool:
+    return a is not None and (a.start_byte, a.end_byte, a.type) == (b.start_byte, b.end_byte, b.type)
+
+
+_NOT_LOAD_PARENTS = {
+    "parameters", "lambda_parameters", "typed_parameter", "list_splat_pattern", "dictionary_splat_pattern",
+    "global_statement", "nonlocal_statement", "dotted_name", "aliased_import", "import_statement",
+    "import_from_statement", "import_prefix", "as_pattern_target", "keyword_pattern",
+}
+
+
+def is_load(n: TSNode) -> bool:
+    """True if identifier ``n`` reads a name (not a store, a parameter, an attribute or keyword name)."""
+    p = n.parent
+    if p is None:
+        return False
+    pt = p.type
+    if pt == "attribute":
+        return not _same(p.child_by_field_name("attribute"), n)
+    if pt == "keyword_argument":
+        return not _same(p.child_by_field_name("name"), n)
+    if pt in ("function_definition", "class_definition", "default_parameter", "typed_default_parameter"):
+        return not _same(p.child_by_field_name("name"), n)
+    if pt in _NOT_LOAD_PARENTS:
+        return False
+    child = n
+    while p is not None and p.type in _PATTERN_CONTAINERS:
+        child, p = p, p.parent
+    if p is None:
+        return True
+    if p.type in ("assignment", "for_statement", "for_in_clause"):
+        return not _same(p.child_by_field_name("left"), child)
+    if p.type == "named_expression":
+        return not _same(p.child_by_field_name("name"), child)
+    if p.type == "as_pattern":
+        return not _same(p.child_by_field_name("alias"), child)
+    return True
+
+
+def _statement_of(n: TSNode) -> TSNode:
+    """The whole statement an assignment belongs to (``A = B = 1`` -> the outer statement)."""
+    s = n
+    while s.parent is not None and s.parent.type == "assignment":
+        s = s.parent
+    return s.parent if s.parent is not None and s.parent.type == "expression_statement" else s
+
+
 def _is_main_check(cond: TSNode | None) -> bool:
     return cond is not None and re.sub(r"\s", "", _text(cond)) in _MAIN_CHECKS
 
@@ -299,6 +360,9 @@ class _Extractor:
         self.classes: dict[str, ClassInfo] = {}
         self.qual_seen: dict[str, int] = {}
         self.file_meta: dict = {"module": module_name(self.rel)}
+        self.names: list[NameRef] = []
+        self.import_binds: dict[str, list[int]] = {}
+        self.module_assigns: dict[str, list[TSNode]] = {}  # name -> module-level assignment statements
 
     # -- scopes / bindings
 
@@ -357,11 +421,16 @@ class _Extractor:
                 text = re.sub(r"\s+", "", _text(fn))[:120]
                 self.calls.append(CallRef(ctx.scope, ctx.owner, callee_of(n), text, n.start_point[0] + 1))
                 push(n.named_children, ctx)
+            elif t == "identifier":
+                if ctx.owner != self.file_id and is_load(n):
+                    self.names.append(NameRef(ctx.scope, ctx.owner, _text(n), n.start_point[0] + 1))
             elif t == "assignment":
                 left, right = n.child_by_field_name("left"), n.child_by_field_name("right")
                 names = _target_names(left)
                 if len(names) == 1 and left is not None and left.type == "identifier":
                     self.bind(ctx.scope, names[0], _value_binding(right))
+                    if ctx.scope == 0 and right is not None:
+                        self.module_assigns.setdefault(names[0], []).append(_statement_of(n))
                 else:
                     for name in names:
                         self.bind(ctx.scope, name, ("local",))
@@ -396,6 +465,20 @@ class _Extractor:
                 push(n.named_children, ctx)
             else:
                 push(n.named_children, ctx)
+
+    @staticmethod
+    def _annotations(param: TSNode) -> list[TSNode]:
+        return [c for c in param.named_children if c.type == "type"]
+
+    def _collect_loads(self, node: TSNode, scope: int, owner: str) -> None:
+        stack = [node]
+        while stack:
+            x = stack.pop()
+            if x.type == "identifier":
+                if is_load(x):
+                    self.names.append(NameRef(scope, owner, _text(x), x.start_point[0] + 1))
+            else:
+                stack.extend(x.children)
 
     def _decorators(self, n: TSNode) -> tuple[TSNode, list[str]]:
         p = n.parent
@@ -438,6 +521,14 @@ class _Extractor:
         sid = self.new_scope("function", nid, ctx.scope, self_name=self_name, cls=cls)
         for p in _param_names(params):
             self.bind(sid, p, ("local",))
+        # Decorators and annotations are part of the function's source: names they read belong to it.
+        span, _ = self._decorators(n)
+        heads = [d for d in span.named_children if d.type == "decorator"] if span is not n else []
+        heads += [a for p in (params.named_children if params else []) for a in self._annotations(p)]
+        if ret is not None:
+            heads.append(ret)
+        for h in heads:
+            self._collect_loads(h, ctx.scope, nid)
         body = n.child_by_field_name("body")
         if body is not None:
             push([body], _Ctx(sid, nid, qual + ".<locals>."))
@@ -459,17 +550,25 @@ class _Extractor:
         if supers is not None:
             push([supers], ctx)
 
+    def _bound_by_import(self, ctx: _Ctx, name: str, line: int) -> None:
+        if ctx.scope == 0:
+            lines = self.import_binds.setdefault(name, [])
+            if line not in lines:
+                lines.append(line)
+
     def on_import(self, n: TSNode, ctx: _Ctx) -> None:
-        line = n.start_point[0] + 1
+        line, end = n.start_point[0] + 1, n.end_point[0] + 1
         for c in n.children_by_field_name("name"):
             if c.type == "aliased_import":
                 dotted = _text(c.child_by_field_name("name"))
-                self.bind(ctx.scope, _text(c.child_by_field_name("alias")), ("import", dotted, 0, None))
+                bound = _text(c.child_by_field_name("alias"))
+                self.bind(ctx.scope, bound, ("import", dotted, 0, None))
             else:
                 dotted = _text(c)
-                head = dotted.split(".")[0]
-                self.bind(ctx.scope, head, ("import", head, 0, None))
-            self.imports.append(ImportRef(line, dotted, 0, [None]))
+                bound = dotted.split(".")[0]
+                self.bind(ctx.scope, bound, ("import", bound, 0, None))
+            self._bound_by_import(ctx, bound, line)
+            self.imports.append(ImportRef(line, dotted, 0, [None], [bound], end))
 
     def on_import_from(self, n: TSNode, ctx: _Ctx) -> None:
         line = n.start_point[0] + 1
@@ -480,17 +579,59 @@ class _Extractor:
             dotted = next((c for c in mod_node.children if c.type == "dotted_name"), None)
             level, module = len(_text(prefix)), _text(dotted)
         names: list[str | None] = []
+        aliases: list[str | None] = []
         if any(c.type == "wildcard_import" for c in n.children):
             self.scopes[ctx.scope].stars.append((module, level))
             names.append("*")
+            aliases.append(None)
         for c in n.children_by_field_name("name"):
             if c.type == "aliased_import":
                 name, alias = _text(c.child_by_field_name("name")), _text(c.child_by_field_name("alias"))
             else:
                 name = alias = _text(c)
             self.bind(ctx.scope, alias, ("import", module, level, name))
+            self._bound_by_import(ctx, alias, line)
             names.append(name)
-        self.imports.append(ImportRef(line, module, level, names))
+            aliases.append(alias)
+        self.imports.append(ImportRef(line, module, level, names, aliases, n.end_point[0] + 1))
+
+    def module_variables(self) -> None:
+        """One ``variable`` node per name assigned at module level that no def/class/import also binds."""
+        top = self.scopes[0].bindings
+        for name in sorted(self.module_assigns):
+            if any(b[0] in ("def", "import") for b in top.get(name, [])):
+                continue
+            stmts = self.module_assigns[name]
+            first = stmts[0]
+            rng = self.cols.range(first)
+            sig = _text_no_comments(first)
+            if len(sig) > 200:
+                sig = sig[:199] + "…"
+            meta = {"assignments": len(stmts), "constant_style": name.isupper()}
+            nid = make_id(LANG, self.rel, name)
+            self.nodes.append(Node(nid, "variable", LANG, name, self.rel, rng, sig, False, meta))
+            self.edges.append(Edge(self.file_id, nid, "contains", "static", Site(self.rel, rng.start.line)))
+            # What the defining statement (the node's own range) reads: resolved into reads edges
+            # variable -> import / other module variable, like a function's.
+            self._collect_definition_loads(first, nid)
+
+    def _collect_definition_loads(self, stmt: TSNode, owner: str) -> None:
+        """Module-scope names loaded by ``stmt``, skipping names bound inside it by a lambda or a comprehension."""
+        stack: list[tuple[TSNode, frozenset[str]]] = [(stmt, frozenset())]
+        while stack:
+            x, local = stack.pop()
+            if x.type == "identifier":
+                name = _text(x)
+                if name not in local and is_load(x):
+                    self.names.append(NameRef(0, owner, name, x.start_point[0] + 1))
+                continue
+            if x.type == "lambda":
+                local = local | frozenset(_param_names(x.child_by_field_name("parameters")))
+            elif x.type in _COMPREHENSIONS:
+                bound = [n for c in x.named_children if c.type == "for_in_clause"
+                         for n in _target_names(c.child_by_field_name("left"))]
+                local = local | frozenset(bound)
+            stack.extend((c, local) for c in x.children)
 
 
 def extract(file: SourceFile) -> ParsedFile:
@@ -507,6 +648,7 @@ def extract(file: SourceFile) -> ParsedFile:
     tree = _parser().parse(src)
     ex = _Extractor(file, src)
     ex.run(tree.root_node)
+    ex.module_variables()
     if tree.root_node.has_error:
         ex.file_meta["parse_error"] = True
     file_node = Node(
@@ -514,6 +656,6 @@ def extract(file: SourceFile) -> ParsedFile:
         Range(Position(1, 0), ex.cols.pos(tree.root_node.end_point)),
         None, False, ex.file_meta,
     )
-    refs = FileRefs(rel, ex.scopes, ex.calls, ex.imports, ex.classes)
+    refs = FileRefs(rel, ex.scopes, ex.calls, ex.imports, ex.classes, ex.names, ex.import_binds)
     error = "syntax errors (partial extraction)" if tree.root_node.has_error else None
     return ParsedFile(file, [file_node, *ex.nodes], ex.edges, refs, error)

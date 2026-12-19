@@ -1,0 +1,19 @@
+# CONSTRUCTED EXAMPLE: written by hand from the FOSSology MCP sources (fossology_mcp/), not captured
+# from a run. The repository holds no recorded traceback, and capturing one would mean executing it.
+# Call path: server.create_folder -> validators.validate_create_folder -> validators._validate_folder_id;
+# the message is the exact f-string at validators.py line 88 with folder_id = -1.
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/mcp/server/fastmcp/tools/base.py", line 92, in run
+    return await self.fn_metadata.call_fn_with_arg_validation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/trace-mind/fossology_mcp/server.py", line 164, in create_folder
+    parent_folder_id, folder_name, folder_description = validate_create_folder(
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/trace-mind/fossology_mcp/validators.py", line 121, in validate_create_folder
+    _validate_folder_id(parent_folder_id)
+  File "/srv/trace-mind/fossology_mcp/validators.py", line 88, in _validate_folder_id
+    raise ValueError(f"'folder_id' must be a positive integer, got {folder_id}.")
+ValueError: 'folder_id' must be a positive integer, got -1.

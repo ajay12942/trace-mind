@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -29,7 +30,145 @@ def _parser() -> argparse.ArgumentParser:
     s.add_argument("path", nargs="?", default=".", help="Repository root (default: current directory).")
     s.add_argument("--port", type=int, default=0, help="Port on 127.0.0.1 (default: a free port).")
     s.add_argument("--no-open", action="store_true", help="Do not open a browser.")
+    m = sub.add_parser("map-error", help="Map an error, traceback or function name to functions in the project.")
+    m.add_argument("input", help="File holding the error text, or - to read stdin.")
+    m.add_argument("--root", default=".", help="Repository root (default: current directory).")
+    m.add_argument("--json", action="store_true", help="Emit the mapping as JSON (default: a short summary).")
+    c = sub.add_parser("slice", help="Build the initial context slice for a node id or an error.")
+    c.add_argument("target", help="A node id, a file holding error text, or - to read stdin.")
+    c.add_argument("--root", default=".", help="Repository root (default: current directory).")
+    c.add_argument("--depth", type=int, default=None, help="Caller/callee depth, 0-3 (default 1).")
+    c.add_argument("--max-functions", type=int, default=None, help="Function budget, 1-100 (default 12).")
+    c.add_argument("--max-lines", type=int, default=None, help="Line budget, 20-5000 (default 300).")
+    c.add_argument("--json", action="store_true", help="Emit the slice as JSON (default: a short summary).")
     return p
+
+
+EXIT_NOTHING_MAPPED = 4
+
+
+def _load_doc(path_arg: str) -> dict | int:
+    """Analyse ``path_arg`` and return the validated graph document, or an exit code."""
+    root = Path(path_arg)
+    if not root.is_dir():
+        _err(f"path is not a directory: {path_arg}")
+        return EXIT_USAGE
+    graph, _ = build_graph(root, default_adapters())
+    if not graph.languages:
+        _err(f"no supported source files found under {root.resolve().as_posix()} (supported: python)")
+        return EXIT_NO_LANGUAGE
+    doc = graph.to_json()
+    try:
+        validate_graph(doc)
+    except GraphValidationError as exc:
+        _err(f"internal error: generated graph is invalid: {exc}")
+        return EXIT_INVALID_GRAPH
+    return doc
+
+
+def _read_input(arg: str) -> str | None:
+    if arg == "-":
+        return sys.stdin.buffer.read().decode("utf-8", errors="replace")
+    try:
+        return Path(arg).read_bytes().decode("utf-8", errors="replace")
+    except OSError as exc:
+        _err(f"cannot read {arg}: {exc}")
+        return None
+
+
+def _emit_json(obj: dict) -> None:
+    sys.stdout.buffer.write((json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8"))
+    sys.stdout.flush()
+
+
+def _short(nid: str | None) -> str:
+    return (nid or "").split(":", 1)[-1]
+
+
+def _print_mapping(r: dict) -> None:
+    out = []
+    mode = r["input"]["mode"] + (f" ({r['input']['language']})" if r["input"]["language"] else "")
+    exc = r["exception"]
+    out.append(f"input: {mode}" + (f"   exception: {exc['type']}: {exc['message']}" if exc and exc["type"] else ""))
+    if r["frames"]:
+        out.append("frames:")
+        for f in r["frames"]:
+            label = f["certainty"] or f["status"]
+            where = f"{f['resolved_file'] or f['file']}:{f['line']}"
+            tail = (f" -> {', '.join(_short(m) for m in f['matches'])}" if f["matches"]
+                    else f"  ({f['external_reason']})" if f["external_reason"] else "")
+            out.append(f"  #{f['index']:<2} {label:<10} {where}  in {f['function']}{tail}")
+    else:
+        out.append("matches:")
+        for m in r["matches"]:
+            score = f" {m['score']:.3f}" if m["score"] is not None else ""
+            out.append(f"  {m['certainty']}{score}  {_short(m['node'])}")
+    for u in r["unmatched"]:
+        out.append(f"unmatched: {u.get('reason')}  {u.get('file') or u.get('query') or ''}"
+                   + (f":{u['line']}" if u.get("line") else ""))
+    for s in r["call_path"]["steps"]:
+        out.append(f"call path: {_short(s['from'])} -> {_short(s['to'])}  ({s['edge']['provenance']}, "
+                   f"line {s['edge']['site']['line']})")
+    for g in r["call_path"]["gaps"]:
+        out.append(f"call path gap: {_short(g['from'])} -> {_short(g['to'])}  ({g['reason']})")
+    print("\n".join(out))
+
+
+def _print_slice(s: dict) -> None:
+    out = [f"slice: {s['totals']['items']} items, {s['totals']['functions']} functions, "
+           f"{s['totals']['lines']} lines, {s['totals']['cut']} cut"]
+    for it in s["items"]:
+        r = it["ref"]
+        via = f"  via {it['via']['kind']} ({it['via']['provenance']})" if it["via"] else ""
+        cert = f"  [{it['certainty']}]" if it["certainty"] else ""
+        out.append(f"  {it['kind']:<15} {','.join(it['reason']):<24} {r['file']}:{r['start']}-{r['end']}"
+                   f"  {_short(it['node'])}{cert}{via}")
+    for c in s["cut"]:
+        out.append(f"  cut ({c['limit']}): {c['key']}")
+    print("\n".join(out))
+
+
+def map_error_cmd(args) -> int:
+    from codemind.core.context import MappingError, map_error
+    from codemind.core.context.index import GraphIndex
+
+    doc = _load_doc(args.root)
+    if isinstance(doc, int):
+        return doc
+    text = _read_input(args.input)
+    if text is None:
+        return EXIT_USAGE
+    try:
+        result = map_error(GraphIndex(doc, default_adapters()), text=text)
+    except MappingError as exc:
+        _err(str(exc))
+        return EXIT_USAGE
+    _emit_json(result) if args.json else _print_mapping(result)
+    return EXIT_OK if result["matches"] else EXIT_NOTHING_MAPPED
+
+
+def slice_cmd(args) -> int:
+    from codemind.core.context.index import GraphIndex
+    from codemind.core.context.slice import SliceError, slice_for
+
+    doc = _load_doc(args.root)
+    if isinstance(doc, int):
+        return doc
+    index = GraphIndex(doc, default_adapters())
+    budget = {"depth": args.depth, "max_functions": args.max_functions, "max_lines": args.max_lines}
+    try:
+        if args.target in index.nodes:
+            result = slice_for(index, node=args.target, **budget)
+        else:
+            text = _read_input(args.target)
+            if text is None:
+                return EXIT_USAGE
+            result = slice_for(index, text=text, **budget)
+    except SliceError as exc:
+        _err(str(exc))
+        return EXIT_USAGE
+    _emit_json(result) if args.json else _print_slice(result)
+    return EXIT_OK if result["items"] else EXIT_NOTHING_MAPPED
 
 
 def analyze(path_arg: str, output: str | None) -> int:
@@ -87,6 +226,10 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     if args.command == "analyze":
         return analyze(args.path, args.output)
+    if args.command == "map-error":
+        return map_error_cmd(args)
+    if args.command == "slice":
+        return slice_cmd(args)
     if args.command == "start":
         from codemind.cli.start import StartError, start
 

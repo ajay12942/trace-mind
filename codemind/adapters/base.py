@@ -9,6 +9,11 @@ in this order, and never imports a concrete adapter:
     graph  <- adapter.resolve(graph, parsed)       # cross-file edges (calls, imports)
     ids     = adapter.entry_points(graph)          # builder sets entry_point=True
 
+Phase 3 adds three optional hooks used by the context engine (never by the
+builder): ``parse_trace`` (the language's stack-trace format),
+``external_frame`` (is a trace path outside the project?) and ``tokens``
+(identifiers and string literals for candidate search).
+
 Contract for every adapter:
   * Read-only: read source bytes only. Never import, execute or evaluate
     analysed code.
@@ -72,9 +77,72 @@ class Resolution:
     edges: list[Edge] = field(default_factory=list)
 
 
+@dataclass(frozen=True)
+class TraceFrame:
+    """One frame of a stack trace, exactly as printed (nothing resolved yet)."""
+
+    index: int  # position in the printed trace, 0 = first printed frame
+    chain: int  # 0 = final exception; 1, 2, ... = earlier chained exceptions
+    raw: str  # the frame's header line, stripped
+    file: str | None  # path exactly as written in the trace
+    line: int | None
+    function: str | None  # e.g. "create_folder", "<module>", "<lambda>"
+    code: str | None = None  # source line printed under the header, if any
+    # Language-neutral reading of ``function``, set by the adapter:
+    #   "function"  a named function or method
+    #   "module"    top-level code of the file (Python: "<module>")
+    #   "anonymous" code with no definition node of its own (Python: "<lambda>", "<listcomp>", ...)
+    #   "unknown"   the trace gave no function name
+    scope: str = "function"
+
+
+@dataclass(frozen=True)
+class ParsedTrace:
+    """A parsed stack trace. ``frames`` may be empty when only an exception line was given."""
+
+    language: str
+    frames: tuple[TraceFrame, ...]  # printed order, all chains, earliest chain first
+    exception_type: str | None  # of the final exception
+    exception_message: str | None
+    chained: tuple[tuple[str | None, str | None], ...] = ()  # (type, message) of earlier chains, outermost first
+
+
+@dataclass(frozen=True)
+class Token:
+    """An identifier or string literal, for deterministic text search.
+
+    For template strings (f-strings) each placeholder is replaced by ``PLACEHOLDER``.
+    """
+
+    kind: str  # "identifier" | "string"
+    text: str
+    line: int
+
+
+PLACEHOLDER = "\u0000"
+
+
 class LanguageAdapter(ABC):
     #: Lower-case language tag used in node ids and ``language`` fields.
     language: str
+
+    # -- Phase 3: context-engine hooks (optional; safe defaults) ------------
+
+    def parse_trace(self, text: str) -> ParsedTrace | None:
+        """Parse this language's stack-trace format. Return None if ``text`` is not one.
+
+        Must never raise on malformed input.
+        """
+        return None
+
+    def external_frame(self, path: str, root: Path) -> str | None:
+        """Why a trace path lies outside the project ("stdlib", "site-packages",
+        "virtualenv", "frozen", "generated"), or None if it may be project code."""
+        return None
+
+    def tokens(self, file: SourceFile) -> list[Token]:
+        """Identifiers and string literals in ``file``, sorted by (line, kind, text)."""
+        return []
 
     @abstractmethod
     def detect(self, root: Path) -> list[SourceFile]:

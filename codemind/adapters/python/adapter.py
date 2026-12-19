@@ -6,7 +6,8 @@ import re
 import tomllib
 from pathlib import Path
 
-from codemind.adapters.base import LanguageAdapter, ParsedFile, Resolution, SourceFile, walk_files
+from codemind.adapters.base import LanguageAdapter, ParsedFile, ParsedTrace, Resolution, SourceFile, Token, walk_files
+from codemind.adapters.python import tokens, trace
 from codemind.adapters.python.extract import LANG, extract
 from codemind.adapters.python.resolve import Resolver
 from codemind.core.ir.model import Graph, make_id
@@ -54,6 +55,16 @@ class PythonAdapter(LanguageAdapter):
 
     def resolve(self, graph: Graph, parsed: list[ParsedFile]) -> Resolution:
         return Resolver(graph, parsed).run()
+
+    # -- Phase 3 hooks
+    def parse_trace(self, text: str) -> ParsedTrace | None:
+        return trace.parse_trace(text)
+
+    def external_frame(self, path: str, root: Path) -> str | None:
+        return trace.external_frame(path, root)
+
+    def tokens(self, file: SourceFile) -> list[Token]:
+        return tokens.tokens(file)
 
     def entry_points(self, graph: Graph) -> dict[str, str]:
         out: dict[str, str] = {}

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ReactFlowProvider } from '@xyflow/react';
 
-import { api, type Health } from './api';
+import { api, type Health, type Mapping, type Slice } from './api';
+import { callPathKeys, carries, edgeKeys, filesToExpand, nodeMarks } from './context/overlay';
 import { toFlow, type MapEdge, type MapNode } from './graph/flow';
 import { applyLayout, computeLayout } from './graph/layout';
 import { GraphIndex } from './graph/model';
@@ -9,6 +10,7 @@ import { collapseFile, emptyView, project, type Filters, type ViewState } from '
 import { ActionsContext, type MapActions, type Selection } from './map/actions';
 import { MapView } from './map/MapView';
 import { EdgeDetails, NodeInspector, PathInspector } from './ui/Details';
+import { ErrorPanel } from './ui/ErrorPanel';
 import { FileTree } from './ui/FileTree';
 import { StatusBar } from './ui/StatusBar';
 import { TopBar } from './ui/TopBar';
@@ -29,6 +31,10 @@ export default function App() {
   const [laid, setLaid] = useState<Laid | null>(null);
   const [layouting, setLayouting] = useState(true);
   const [treeOpen, setTreeOpen] = useState(true);
+  const [leftTab, setLeftTab] = useState<'files' | 'error'>('files');
+  // Phase 3 context layers: the mapping (nodes + call path) and the slice overlay are separate.
+  const [ctx, setCtx] = useState<{ mapping: Mapping | null; slice: Slice | null }>({ mapping: null, slice: null });
+  const [showSlice, setShowSlice] = useState(false);
 
   useEffect(() => {
     Promise.all([api.graph(), api.health()])
@@ -112,6 +118,35 @@ export default function App() {
 
   const setFilters = useCallback((filters: Filters) => setView((v) => ({ ...v, filters })), []);
 
+  /** Bring highlighted functions onto the map by expanding their files. */
+  const expandFor = useCallback(
+    (m: Mapping | null, s: Slice | null, withSlice: boolean) => {
+      if (!g) return;
+      const files = filesToExpand(g, m, s, withSlice);
+      if (!files.length) return;
+      setView((v) => {
+        const next = new Set(v.expandedFiles);
+        files.forEach((f) => next.add(f));
+        return next.size === v.expandedFiles.size ? v : { ...v, expandedFiles: next };
+      });
+    },
+    [g],
+  );
+  const onContextResult = useCallback(
+    (m: Mapping | null, s: Slice | null) => {
+      setCtx({ mapping: m, slice: s });
+      expandFor(m, s, showSlice);
+    },
+    [expandFor, showSlice],
+  );
+  const onToggleSlice = useCallback(
+    (on: boolean) => {
+      setShowSlice(on);
+      if (on) expandFor(ctx.mapping, ctx.slice, true);
+    },
+    [expandFor, ctx],
+  );
+
   const selectedMapNode = selection?.kind === 'node' ? mapNodeFor(selection.id) : null;
   const centerOn = useMemo(() => {
     if (!centerReq) return null;
@@ -122,14 +157,27 @@ export default function App() {
   const displayed = useMemo(() => {
     if (!laid) return null;
     const selEdge = selection?.kind === 'edge' ? selection.id : null;
-    const nodes = laid.nodes.map((n) => (n.id === selectedMapNode ? { ...n, selected: true } : n.selected ? { ...n, selected: false } : n));
+    const marks = nodeMarks(ctx.mapping, ctx.slice, showSlice, mapNodeFor);
+    const pathKeys = callPathKeys(ctx.mapping);
+    const sliceKeys = showSlice ? edgeKeys(ctx.slice?.relationships ?? []) : new Set<string>();
+    const nodes = laid.nodes.map((n) => {
+      const mk = marks.get(n.id);
+      const cls = mk
+        ? [mk.certainty && `ctx-${mk.certainty}`, mk.contains && 'ctx-contains', mk.inSlice && 'ctx-slice'].filter(Boolean).join(' ')
+        : '';
+      const sel = n.id === selectedMapNode;
+      if (!cls && sel === !!n.selected) return n;
+      return { ...n, selected: sel, className: cls || undefined, data: mk ? { ...n.data, ctx: mk } : n.data };
+    });
     const edges = laid.edges.map((e) => {
       const related = selectedMapNode !== null && (e.source === selectedMapNode || e.target === selectedMapNode);
-      const extra = e.id === selEdge ? ' is-selected' : related ? ' is-related' : selectedMapNode ? ' is-dimmed' : '';
+      let extra = e.id === selEdge ? ' is-selected' : related ? ' is-related' : selectedMapNode ? ' is-dimmed' : '';
+      if (e.data && carries(e.data.agg, pathKeys)) extra += ' is-callpath';
+      if (e.data && carries(e.data.agg, sliceKeys)) extra += ' is-slice';
       return extra ? { ...e, className: `${e.className}${extra}`, selected: e.id === selEdge } : e;
     });
     return { nodes, edges };
-  }, [laid, selection, selectedMapNode]);
+  }, [laid, selection, selectedMapNode, ctx, showSlice, mapNodeFor]);
 
   if (loadError) return <div className="cm-fatal">CodeMind could not load the workspace: {loadError}</div>;
   if (!g || !health || !proj) return <div className="cm-fatal cm-muted">Loading graph…</div>;
@@ -144,9 +192,24 @@ export default function App() {
       <ReactFlowProvider>
         <div className="cm-app" data-layout={layouting ? 'busy' : 'ready'}>
           <TopBar g={g} filters={view.filters} onFilters={setFilters} projectName={projectName} />
-          <main className={`cm-main${treeOpen ? ' has-tree' : ''}`}>
+          <main className={`cm-main${treeOpen ? ' has-tree' : ''}${treeOpen && leftTab === 'error' ? ' is-wide' : ''}`}>
             {treeOpen ? (
-              <FileTree activePath={activePath} onClose={() => setTreeOpen(false)} />
+              <div className="cm-left">
+                <div className="cm-tabs" role="tablist">
+                  <button role="tab" aria-selected={leftTab === 'files'} className={leftTab === 'files' ? 'is-on' : ''}
+                    data-testid="tab-files" onClick={() => setLeftTab('files')}>Files</button>
+                  <button role="tab" aria-selected={leftTab === 'error'} className={leftTab === 'error' ? 'is-on' : ''}
+                    data-testid="tab-error" onClick={() => setLeftTab('error')}>
+                    Error{ctx.mapping ? ` (${ctx.mapping.matches.length})` : ''}
+                  </button>
+                </div>
+                {leftTab === 'files' ? (
+                  <FileTree activePath={activePath} onClose={() => setTreeOpen(false)} />
+                ) : (
+                  <ErrorPanel g={g} engineOn={health.context_engine !== false} mapping={ctx.mapping} slice={ctx.slice}
+                    showSlice={showSlice} onResult={onContextResult} onToggleSlice={onToggleSlice} onClose={() => setTreeOpen(false)} />
+                )}
+              </div>
             ) : (
               <button className="cm-tree-open" onClick={() => setTreeOpen(true)} title="Show the file tree" aria-label="Show the file tree">
                 »

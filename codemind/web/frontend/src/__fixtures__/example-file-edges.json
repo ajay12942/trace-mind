@@ -173,9 +173,10 @@
   "totals": {
     "aggregated_edges": 6,
     "dropped": {
-      "contains": 12,
+      "contains": 13,
       "external_target": 14,
       "outside_any_file": 0,
+      "reads": 9,
       "same_file": 6
     },
     "underlying_edges": 7

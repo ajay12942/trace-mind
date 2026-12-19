@@ -60,14 +60,15 @@ def test_health(api):
     assert body["status"] == "ok" and body["schema_version"] == "0.1"
     assert body["project"]["languages"] == ["python"]
     assert body["counts"]["files"] == 5 and body["counts"]["functions"] == 11
-    assert body["counts"]["edges"] == {"static": 32, "inferred": 7, "observed": 0}
+    # Phase 3 added 1 variable (ACTIONS) + its contains edge + 9 reads edges
+    assert body["counts"]["edges"] == {"static": 42, "inferred": 7, "observed": 0}
 
 
 def test_full_graph_is_valid(api):
     status, doc = api.get("/api/graph")
     assert status == 200
     validate_graph(doc)
-    assert len(doc["nodes"]) == 31
+    assert len(doc["nodes"]) == 32  # 31 + the ACTIONS variable (Phase 3)
 
 
 def test_file_subset(api):

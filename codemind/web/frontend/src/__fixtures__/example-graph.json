@@ -36,6 +36,16 @@
       "provenance": "static",
       "site": {
         "file": "app/main.py",
+        "line": 20
+      },
+      "to": "python:app/main.py::ACTIONS"
+    },
+    {
+      "from": "python:app/main.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "app/main.py",
         "line": 10
       },
       "to": "python:app/main.py::build_report"
@@ -102,6 +112,20 @@
     },
     {
       "from": "python:app/main.py::build_report",
+      "kind": "reads",
+      "metadata": {
+        "import_line": 6,
+        "via": "import"
+      },
+      "provenance": "static",
+      "site": {
+        "file": "app/main.py",
+        "line": 11
+      },
+      "to": "python:app/models.py"
+    },
+    {
+      "from": "python:app/main.py::build_report",
       "kind": "calls",
       "provenance": "static",
       "site": {
@@ -126,6 +150,20 @@
     },
     {
       "from": "python:app/main.py::build_report",
+      "kind": "reads",
+      "metadata": {
+        "import_line": 7,
+        "via": "import"
+      },
+      "provenance": "static",
+      "site": {
+        "file": "app/main.py",
+        "line": 12
+      },
+      "to": "python:app/utils.py"
+    },
+    {
+      "from": "python:app/main.py::build_report",
       "kind": "calls",
       "provenance": "static",
       "site": {
@@ -133,6 +171,19 @@
         "line": 12
       },
       "to": "python:app/utils.py::slugify"
+    },
+    {
+      "from": "python:app/main.py::dispatch",
+      "kind": "reads",
+      "metadata": {
+        "via": "module_variable"
+      },
+      "provenance": "static",
+      "site": {
+        "file": "app/main.py",
+        "line": 24
+      },
+      "to": "python:app/main.py::ACTIONS"
     },
     {
       "from": "python:app/main.py::dispatch",
@@ -170,6 +221,20 @@
     },
     {
       "from": "python:app/main.py::main",
+      "kind": "reads",
+      "metadata": {
+        "import_line": 3,
+        "via": "import"
+      },
+      "provenance": "static",
+      "site": {
+        "file": "app/main.py",
+        "line": 30
+      },
+      "to": "python:<external>::json"
+    },
+    {
+      "from": "python:app/main.py::main",
       "kind": "calls",
       "provenance": "static",
       "site": {
@@ -177,6 +242,20 @@
         "line": 30
       },
       "to": "python:<external>::json.dumps"
+    },
+    {
+      "from": "python:app/main.py::main",
+      "kind": "reads",
+      "metadata": {
+        "import_line": 4,
+        "via": "import"
+      },
+      "provenance": "static",
+      "site": {
+        "file": "app/main.py",
+        "line": 28
+      },
+      "to": "python:<external>::sys"
     },
     {
       "from": "python:app/main.py::main",
@@ -211,6 +290,20 @@
         "line": 16
       },
       "to": "python:<external>::builtins.getattr"
+    },
+    {
+      "from": "python:app/main.py::run_by_name",
+      "kind": "reads",
+      "metadata": {
+        "import_line": 4,
+        "via": "import"
+      },
+      "provenance": "static",
+      "site": {
+        "file": "app/main.py",
+        "line": 16
+      },
+      "to": "python:<external>::sys"
     },
     {
       "from": "python:app/models.py",
@@ -274,6 +367,20 @@
     },
     {
       "from": "python:app/models.py::Circle.area",
+      "kind": "reads",
+      "metadata": {
+        "import_line": 3,
+        "via": "import"
+      },
+      "provenance": "static",
+      "site": {
+        "file": "app/models.py",
+        "line": 15
+      },
+      "to": "python:<external>::math"
+    },
+    {
+      "from": "python:app/models.py::Circle.area",
       "kind": "calls",
       "provenance": "static",
       "site": {
@@ -281,6 +388,20 @@
         "line": 15
       },
       "to": "python:app/models.py::Circle.square"
+    },
+    {
+      "from": "python:app/models.py::Circle.describe",
+      "kind": "reads",
+      "metadata": {
+        "import_line": 3,
+        "via": "import"
+      },
+      "provenance": "static",
+      "site": {
+        "file": "app/models.py",
+        "line": 18
+      },
+      "to": "python:<external>::math"
     },
     {
       "from": "python:app/models.py::Circle.describe",
@@ -407,6 +528,20 @@
         "line": 4
       },
       "to": "python:tests/test_utils.py::test_slugify"
+    },
+    {
+      "from": "python:tests/test_utils.py::test_slugify",
+      "kind": "reads",
+      "metadata": {
+        "import_line": 1,
+        "via": "import"
+      },
+      "provenance": "static",
+      "site": {
+        "file": "tests/test_utils.py",
+        "line": 5
+      },
+      "to": "python:app/utils.py"
     },
     {
       "from": "python:tests/test_utils.py::test_slugify",
@@ -647,6 +782,29 @@
         ]
       },
       "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": "app/main.py",
+      "id": "python:app/main.py::ACTIONS",
+      "kind": "variable",
+      "language": "python",
+      "metadata": {
+        "assignments": 1,
+        "constant_style": true
+      },
+      "name": "ACTIONS",
+      "range": {
+        "end": [
+          20,
+          34
+        ],
+        "start": [
+          20,
+          0
+        ]
+      },
+      "signature": "ACTIONS = {\"report\": build_report}"
     },
     {
       "entry_point": false,

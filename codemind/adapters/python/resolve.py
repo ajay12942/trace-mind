@@ -377,8 +377,9 @@ class Resolver:
             self.new_nodes[nid] = Node(nid, "external", LANG, qname, None, None, None, False, {"category": cat})
         return nid
 
-    def emit(self, src: str, dst: str, kind: str, reason: str | None, site: Site, callee: str | None = None) -> None:
-        meta = {}
+    def emit(self, src: str, dst: str, kind: str, reason: str | None, site: Site, callee: str | None = None,
+             extra: dict | None = None) -> None:
+        meta = dict(extra or {})
         if reason is not None:
             meta["reason"] = reason
             if callee:
@@ -401,18 +402,77 @@ class Resolver:
             return self.ext(m[1]), None
         return self.ext(m[1], unresolved=True), "unresolved_import"
 
+    def binding_scope(self, rel: str, scope_id: int, name: str) -> Scope | None:
+        """The scope whose binding ``name`` refers to from ``scope_id`` (same walk as ``lookup``)."""
+        refs = self.files[rel]
+        scope: Scope | None = refs.scopes[scope_id]
+        if name in scope.globals:
+            scope = refs.scopes[0]
+        first = True
+        while scope is not None:
+            if (first or scope.kind != "class") and name in scope.bindings:
+                return scope
+            first = False
+            scope = refs.scopes[scope.parent] if scope.parent is not None else None
+        return None
+
+    def reads(self, rel: str, refs: FileRefs, import_targets: dict) -> None:
+        """``reads`` edges: function -> module variable, or function -> what a module-level import binds.
+
+        A module variable is an owner too: its defining statement's reads become variable -> import /
+        variable edges (``mcp = FastMCP(...)`` reads the ``FastMCP`` import). One edge per
+        (owner, target, import line), at the first reference.
+        """
+        found: dict[tuple, tuple[int, str | None, dict]] = {}
+        for ref in refs.names:
+            if self.kind_of(ref.owner) not in ("function", "variable"):
+                continue
+            scope = self.binding_scope(rel, ref.scope, ref.name)
+            if scope is None or scope.id != 0:
+                continue  # local, enclosing function, builtin or unbound
+            if any(b[0] == "def" for b in scope.bindings[ref.name]):
+                continue  # a function/class of this module: calls edges cover it
+            lines = refs.import_binds.get(ref.name)
+            if lines:
+                for line in lines:
+                    hit = import_targets.get((line, ref.name))
+                    if hit is None:
+                        continue
+                    target, reason, imported = hit
+                    if imported and self.kind_of(target) == "file":
+                        var = make_id(LANG, self.graph.nodes[target].file, imported)
+                        if self.kind_of(var) == "variable":
+                            target, reason = var, None
+                    key = (ref.owner, target, line)
+                    if key not in found or ref.line < found[key][0]:
+                        found[key] = (ref.line, reason, {"via": "import", "import_line": line})
+            else:
+                var = make_id(LANG, rel, ref.name)
+                if var != ref.owner and self.kind_of(var) == "variable":
+                    key = (ref.owner, var, 0)
+                    if key not in found or ref.line < found[key][0]:
+                        found[key] = (ref.line, None, {"via": "module_variable"})
+        for (owner, target, _), (line, reason, extra) in sorted(found.items()):
+            self.emit(owner, target, "reads", reason, Site(rel, line), None, extra)
+
     def run(self) -> Resolution:
         for rel in sorted(self.files):
             refs = self.files[rel]
             file_id = make_id(LANG, rel)
+            import_targets: dict[tuple[int, str], tuple[str, str | None, str | None]] = {}
             for imp in refs.imports:
                 site = Site(rel, imp.line)
-                for name in imp.names:
+                extra = {"end_line": imp.end_line} if imp.end_line > imp.line else None
+                aliases = imp.aliases or [None] * len(imp.names)
+                for name, alias in zip(imp.names, aliases):
                     t = self.import_target(rel, imp.module, imp.level, name)
                     if t is not None:
-                        self.emit(file_id, t[0], "imports", t[1], site, "." * imp.level + imp.module)
+                        self.emit(file_id, t[0], "imports", t[1], site, "." * imp.level + imp.module, extra)
+                        if alias is not None:
+                            import_targets.setdefault((imp.line, alias), (t[0], t[1], name))
             for call in refs.calls:
                 site = Site(rel, call.line)
                 for target, reason in self.resolve_call(rel, call):
                     self.emit(call.owner, target, "calls", reason, site, call.text)
+            self.reads(rel, refs, import_targets)
         return Resolution(nodes=[self.new_nodes[k] for k in sorted(self.new_nodes)], edges=self.edges)

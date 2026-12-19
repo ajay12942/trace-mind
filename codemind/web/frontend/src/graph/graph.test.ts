@@ -31,7 +31,7 @@ function view(patch: Partial<ViewState> = {}): ViewState {
 }
 
 function nonContainsTotal() {
-  return doc.edges.filter((e) => e.kind !== 'contains').length;
+  return doc.edges.filter((e) => e.kind !== 'contains' && e.kind !== 'reads').length;
 }
 
 // ------------------------------------------------------------------ sha1 / ids

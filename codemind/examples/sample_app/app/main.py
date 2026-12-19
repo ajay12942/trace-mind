@@ -24,7 +24,7 @@ def dispatch(action: str, radius: float):
     return ACTIONS[action](radius)  # dispatch table: heuristic target
 
 
-def main(argv=None) -> int:
+def main(argv=5) -> int:
     args = sys.argv[1:] if argv is None else argv
     radius = float(args[0]) if args else 1.0
     print(json.dumps(build_report(radius)))
