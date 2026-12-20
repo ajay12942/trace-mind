@@ -36,6 +36,14 @@ function CtxBadge({ data }: { data: MapNode["data"] }) {
   return null;
 }
 
+/** Phase 4: what the connected agent received for this node. */
+function AgentBadge({ data }: { data: MapNode["data"] }) {
+  if (data.agent === 'full') return <span className="cm-ag cm-ag-full" data-agent="full" title="The agent received this function's source">full</span>;
+  if (data.agent === 'relevant') return <span className="cm-ag cm-ag-relevant" data-agent="relevant" title="Returned to the agent as related (no full source)">seen</span>;
+  if (data.agent === 'contains') return <span className="cm-ag cm-ag-contains" data-agent="contains" title="Contains functions returned to the agent">agent inside</span>;
+  return null;
+}
+
 function EntryBadge({ on }: { on: boolean }) {
   return on ? <span className="cm-entry" title="Entry point">entry</span> : null;
 }
@@ -57,6 +65,7 @@ export const FileNode = memo(function FileNode({ id, data, selected }: NodeProps
         <span className="cm-name">{data.label}</span>
         <EntryBadge on={data.entry} />
         <CtxBadge data={data} />
+        <AgentBadge data={data} />
         <StatusBadge status={data.status} />
         {(() => {
           const empty = !!data.counts && data.counts.functions + data.counts.classes === 0;
@@ -87,6 +96,7 @@ export const FileGroupNode = memo(function FileGroupNode({ id, data, selected }:
         <span className="cm-dir">{data.sublabel}</span>
         <EntryBadge on={data.entry} />
         <CtxBadge data={data} />
+        <AgentBadge data={data} />
         {data.expanded ? (
           <button className="cm-btn nodrag nopan" title="Collapse file" aria-label={`Collapse ${data.label}`}
             onClick={stop(() => actions.toggleFile(id))}>−</button>
@@ -109,6 +119,7 @@ export const ClassGroupNode = memo(function ClassGroupNode({ id, data, selected 
         <span className="cm-name">{data.label}</span>
         <EntryBadge on={data.entry} />
         <CtxBadge data={data} />
+        <AgentBadge data={data} />
         <button className={`cm-btn nodrag nopan${data.focused ? ' is-on' : ''}`} title="Show direct callers and callees"
           onClick={stop(() => actions.toggleFocus(id))}>⇄</button>
       </div>
@@ -131,6 +142,7 @@ export const SymbolNode = memo(function SymbolNode({ id, data, selected }: NodeP
         <span className="cm-name">{data.label}</span>
         <EntryBadge on={data.entry} />
         <CtxBadge data={data} />
+        <AgentBadge data={data} />
         <StatusBadge status={data.status} />
         <button className={`cm-btn nodrag nopan${data.focused ? ' is-on' : ''}`}
           title={data.focused ? 'Hide callers and callees' : 'Show direct callers and callees'}

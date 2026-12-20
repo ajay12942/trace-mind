@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import queue
+import secrets
 import shutil
 import subprocess
 import sys
@@ -19,7 +20,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from codemind.adapters import default_adapters
-from codemind.core.graph.builder import build_graph
+from codemind.core.agent.freshness import build_with_manifest, write_manifest
+from codemind.core.agent.runfile import remove_run_file, write_run_file
 from codemind.core.graph.query import summarize
 from codemind.core.ir.validate import GraphValidationError, validate_graph
 
@@ -80,13 +82,20 @@ class Server:
                 self.process.wait(timeout=5)
 
 
+def new_secrets() -> dict[str, str]:
+    """Phase 4 credentials, passed to the server through its environment (never argv)."""
+    return {"CODEMIND_CONNECT_TOKEN": secrets.token_urlsafe(32), "CODEMIND_LOGIN_CODE": secrets.token_urlsafe(24),
+            "CODEMIND_UI_SECRET": secrets.token_urlsafe(32)}
+
+
 def launch_server(root: Path, graph_path: Path, port: int = 0, static_dir: Path | None = STATIC_DIR,
-                  engine: bool = True) -> Server:
+                  engine: bool = True, auth: dict[str, str] | None = None) -> Server:
     binary = find_server_binary()
     cmd = [str(binary), "--graph", str(graph_path), "--root", str(root), "--port", str(port), "--exit-on-stdin-eof"]
     if static_dir is not None:
         cmd += ["--static-dir", str(static_dir)]
-    env = os.environ.copy()
+    env = {k: v for k, v in os.environ.items() if not k.startswith("CODEMIND_") or k == "CODEMIND_STATE_DIR"}
+    env.update(auth or {})
     if engine:
         # The context engine worker runs in this same interpreter, importing this same codemind package.
         cmd += ["--engine-python", sys.executable]
@@ -139,7 +148,7 @@ def start(path_arg: str, port: int, open_browser: bool) -> int:
     find_server_binary()  # fail fast, before the analysis
 
     _say(f"project detected: {root.as_posix()}")
-    graph, report = build_graph(root, default_adapters())
+    graph, report, manifest = build_with_manifest(root, default_adapters())
     if not graph.languages:
         raise StartError(f"no supported source files found under {root.as_posix()} (supported: python)", code=1)
     doc = graph.to_json()
@@ -161,17 +170,26 @@ def start(path_arg: str, port: int, open_browser: bool) -> int:
     try:
         graph_path = workdir / "graph.json"
         graph_path.write_bytes(graph.dumps().encode("utf-8"))
-        server = launch_server(root, graph_path, port)
-        _say("workspace ready")
-        print(f"Open {server.url}", flush=True)
+        write_manifest(graph_path, manifest)
+        auth = new_secrets()
+        server = launch_server(root, graph_path, port, auth=auth)
+        run_file = write_run_file(root, server.url, server.port, server.process.pid, auth["CODEMIND_CONNECT_TOKEN"])
+        login = f"{server.url}/auth?code={auth['CODEMIND_LOGIN_CODE']}"
+        _say(f"workspace ready (graph {manifest['revision']})")
+        _say(f"agents connect with: codemind serve-agent --root \"{root}\"  (run file: {run_file})")
+        print(f"Open {server.url}", flush=True)  # unchanged Phase 2 line (read-only workspace)
         if open_browser:
-            webbrowser.open(server.url)
+            webbrowser.open(login)
+            _say("signed-in link opened in your browser (enables the Agent tab controls)")
+        else:
+            print(f"Sign in (Agent tab controls, works once): {login}", flush=True)
         try:
             server.process.wait()
         except KeyboardInterrupt:
             _say("stopping")
         finally:
             server.stop()
+            remove_run_file(root)
         if server.process.returncode not in (0, None) and server.process.stderr:
             err = server.process.stderr.read().strip()
             if err:

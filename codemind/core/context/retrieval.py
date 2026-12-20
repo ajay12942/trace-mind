@@ -216,9 +216,14 @@ def get_callees(index: GraphIndex, nid: str) -> dict[str, Any]:
 
 
 def get_related(index: GraphIndex, nid: str) -> dict[str, Any]:
-    n = index.node(nid)
-    if n is None:
+    if index.node(nid) is None:
         raise RetrievalError("not_found", f"no node: {nid}")
+    return {"node": nid, "tests": related_tests(index, nid), "instructions": instruction_files(index.root)}
+
+
+def related_tests(index: GraphIndex, nid: str) -> list[dict]:
+    """Test functions that call ``nid`` (calls_edge) or name it (name_reference), by test id."""
+    n = index.nodes[nid]
     tests = []
     name = n["name"]
     for tid in sorted(i for i, t in index.nodes.items() if (t.get("metadata") or {}).get("entry_reason") == "test"):
@@ -232,7 +237,7 @@ def get_related(index: GraphIndex, nid: str) -> dict[str, Any]:
                         if t.kind == "identifier" and t.text == name and r["start"] <= t.line <= r["end"]})
         if lines:
             tests.append({"node": tid, "ref": r, "evidence": "name_reference", "lines": lines})
-    return {"node": nid, "tests": tests, "instructions": instruction_files(index.root)}
+    return tests
 
 
 def instruction_files(root: Path) -> list[dict]:

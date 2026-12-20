@@ -62,6 +62,10 @@ impl Engine {
         let spawned = Command::new(python)
             .args(["-m", "codemind.core.context.worker", "--graph"])
             .arg(graph)
+            // Secrets stay in the server: the worker authorises by the `_actor` tag the server sets.
+            .env_remove("CODEMIND_CONNECT_TOKEN")
+            .env_remove("CODEMIND_LOGIN_CODE")
+            .env_remove("CODEMIND_UI_SECRET")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::inherit())

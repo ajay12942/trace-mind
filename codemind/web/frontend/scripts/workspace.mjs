@@ -9,11 +9,12 @@ export const PYTHON =
   process.env.CODEMIND_PYTHON ??
   path.join(REPO, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
 
-export function startWorkspace(project, { timeoutMs = 120_000 } = {}) {
+export function startWorkspace(project, { timeoutMs = 120_000, env = undefined } = {}) {
   return new Promise((resolve, reject) => {
     const proc = spawn(PYTHON, ['-m', 'codemind.cli', 'start', project, '--no-open'], {
       cwd: REPO,
       stdio: ['pipe', 'pipe', 'pipe'],
+      env: env ? { ...process.env, ...env } : process.env,
     });
     let stderr = '';
     const timer = setTimeout(() => {
@@ -30,6 +31,15 @@ export function startWorkspace(project, { timeoutMs = 120_000 } = {}) {
         resolve({
           url: m[1].replace('localhost', '127.0.0.1'),
           stderr: () => stderr,
+          /** Phase 4: the one-time sign-in link (printed right after the address). */
+          signin: async () => {
+            for (let i = 0; i < 50; i++) {
+              const s = out.match(/Sign in[^:]*: (http:\/\/localhost:\d+\/auth\?code=\S+)/);
+              if (s) return s[1].replace('localhost', '127.0.0.1');
+              await new Promise((r) => setTimeout(r, 100));
+            }
+            throw new Error('no sign-in link printed');
+          },
           stop: () => new Promise((r) => { proc.once('exit', r); proc.kill(); }),
         });
       }

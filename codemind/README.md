@@ -6,6 +6,11 @@
 - **Phase 3, context engine**: `codemind map-error` / `codemind slice` and the workspace **Error panel** map
   a traceback or error message to the functions it comes from, saying how sure each match is, and build a
   small, budgeted code slice around it. API reference: [docs/phase3-context-engine.md](docs/phase3-context-engine.md).
+- **Phase 4, agent context layer**: `codemind serve-agent` gives a coding agent (Claude Code or any MCP client)
+  ten read-only MCP tools, including `get_context_bundle` (bounded, structured context for an error, a feature, a
+  location or an impact question) and `refresh_graph`. The workspace **Agent tab** shows every call, exactly what
+  the agent received and how big it was. Tools: [docs/phase4-tools.md](docs/phase4-tools.md); design:
+  [docs/phase4-agent-context.md](docs/phase4-agent-context.md).
 
 A Python adapter ships today; the core knows nothing about Python. Everything is read-only: source files
 are parsed with tree-sitter, never imported or executed, and only files inside the project root are served.
@@ -15,10 +20,11 @@ are parsed with tree-sitter, never imported or executed, and only files inside t
 ```bash
 python -m venv .venv && . .venv/Scripts/activate   # Windows; use .venv/bin/activate elsewhere
 pip install -e ".[dev]"                             # from the trace-mind repo root
-pytest codemind/tests                               # 211 tests (1 skipped on Windows: symlinks)
+pytest codemind/tests                               # 1 skipped on Windows: symlinks
 ```
 
-Requires Python 3.11+. Dependencies: `tree-sitter`, `tree-sitter-language-pack`, `jsonschema`.
+Requires Python 3.11+. Dependencies: `tree-sitter`, `tree-sitter-language-pack`, `jsonschema`; the MCP server
+(`serve-agent`) also needs the official MCP SDK: `pip install -e ".[agent]"` (included in `[dev]`).
 The workspace server is Rust (`codemind/server`, `cargo test --release`); the frontend is React
 (`codemind/web/frontend`, `npm test`, `npm run build` writes `codemind/web/static`).
 
@@ -48,8 +54,17 @@ codemind start [path] [--port N] [--no-open]
 ```
 
 Builds the graph, then serves the map and source explorer at `http://127.0.0.1:<port>`. It also starts the
-context engine worker that the Error panel uses. If the worker can't start, the map still works and the
+context engine worker that the Error and Agent tabs use. If the worker can't start, the map still works and the
 panel says the engine is unavailable.
+
+Phase 4 additions:
+
+- `start` prints `Open http://localhost:<port>` (the read-only map) and, with `--no-open`, a one-time
+  **sign-in link** (`/auth?code=…`). Opening the link sets an `HttpOnly; SameSite=Strict` cookie that unlocks the
+  Agent tab. Without `--no-open` the browser opens the signed-in link for you. The link works once.
+- `start` writes a per-user run file (outside the project, in `%LOCALAPPDATA%\codemind\run\` or
+  `~/.local/state/codemind/run/`; override with `CODEMIND_STATE_DIR`). It holds the port and a connect token, so
+  `serve-agent`, `refresh` and `usage import` can find the workspace. It is removed when `start` exits normally.
 
 ## Map an error (Phase 3)
 
@@ -99,6 +114,94 @@ constants (and whether any of them changed on disk since).
    The panel states that they come from a text search and aren't confirmed sources.
 
 Screenshots: [docs/screenshots/phase3/](docs/screenshots/phase3/).
+
+## Connect an agent (Phase 4)
+
+1. Start the workspace for the project (keep it running):
+
+   ```bash
+   codemind start path/to/project
+   ```
+
+2. Register `codemind serve-agent` as a **stdio** MCP server in your agent. `--root` must be the same project.
+
+   **Claude Code** (from the project directory):
+
+   ```bash
+   claude mcp add codemind -- codemind serve-agent --root .
+   ```
+
+   or a project `.mcp.json` (if `codemind` is not on `PATH`, use the full path of the venv's `python` with
+   `["-m", "codemind.cli.main", "serve-agent", "--root", "..."]`):
+
+   ```json
+   {"mcpServers": {"codemind": {"command": "codemind", "args": ["serve-agent", "--root", "."]}}}
+   ```
+
+   **Any other MCP client**: command `codemind`, args `serve-agent --root <project>`, transport stdio. The server
+   opens no network port of its own; it talks to the workspace on 127.0.0.1 with the connect token.
+
+3. Use the agent as usual. Its own tools (reading, searching, editing, running tests) stay fully available;
+   CodeMind adds context, it does not replace or intercept anything. Each MCP connection is one **agent session**
+   (one at a time). Everything it receives appears live in the Agent tab.
+
+Behaviour to know:
+
+- If the workspace is not running, every tool answers `workspace_not_running` with a next step; the agent
+  carries on with its own tools. There is no offline mode: all calls go through the workspace so they are logged.
+- Ending the session in the Agent tab revokes its token; later calls get `session_ended`.
+- Results flag files changed since analysis (`freshness.stale_files`) and never include source text for them.
+  `refresh_graph` (tool), **Refresh graph** (Agent tab) or `codemind refresh` re-analyses the whole project
+  (parsing only; there is no incremental mode) and reports what changed.
+- Only Python is analysed. Other files (TypeScript, HTML, …) are counted under `coverage.files_not_analysed`;
+  `get_file` serves them with `analysed: false`, and no cross-language relationships exist in the graph.
+
+```bash
+codemind serve-agent [--root PATH]                    # the MCP server (stdio), started by the agent
+codemind refresh [--root PATH] [--json]               # re-analyse in the running workspace
+codemind usage import <file|-> --session ag-… [--root PATH]   # attach the agent's own usage report
+```
+
+Exit code `5` from `refresh` / `usage import`: no running workspace for that project.
+
+### Agent tab tour (Context Inspector)
+
+1. **Signed out**, the Agent tab explains how to sign in; the map, source and Error tab work as before.
+   ![signed out](docs/screenshots/phase4/agent-1-signed-out.png)
+2. **Signed in, no agent yet**: the graph revision, *Refresh graph*, and how to connect an agent.
+   ![no sessions](docs/screenshots/phase4/agent-2-no-sessions.png)
+3. **An agent connects.** The session (client, status, *End session*), the three token figures and the call
+   history, newest first, with each call's size and summary.
+   ![activity](docs/screenshots/phase4/agent-3-activity.png)
+4. **Show agent context on the map** adds a layer of its own: amber fill and a `full` badge for functions whose
+   source the agent received, a cyan dotted halo (`seen`) for functions returned as related. The error mapping,
+   call path and slice layers are unaffected.
+   ![overlay](docs/screenshots/phase4/agent-4-map-overlay.png)
+5. **Click a call** to open it in the Context Inspector: input, summary, size by section, the functions and files
+   returned (click to open them), and the map shows only that call's nodes.
+   ![inspector](docs/screenshots/phase4/agent-5-inspector.png)
+6. **Exact text the agent received**, byte for byte, with repository text marked untrusted.
+   ![raw](docs/screenshots/phase4/agent-6-inspector-raw.png)
+7. **A file changes** after analysis: the tab lists it as stale, and results for it are flagged.
+   ![stale](docs/screenshots/phase4/agent-7-stale.png)
+8. **Refresh graph** re-analyses, reports the revision change and counts, and the map reloads.
+   ![refreshed](docs/screenshots/phase4/agent-8-refreshed.png)
+9. **End session** revokes the agent's token.
+   ![ended](docs/screenshots/phase4/agent-9-ended.png)
+
+The three token figures are measured separately and never combined:
+
+1. **CodeMind retrieval**: what CodeMind returned to the agent, in characters and estimated tokens
+   (≈ chars ÷ 4, not a tokenizer count), split into source / relationships / metadata.
+2. **Whole-file reference size**: the size of the complete files containing the returned functions. It is a
+   scale reference only. It is not what the agent read, and it is not a baseline or a saving.
+3. **Agent consumption**: the agent's own token counts, shown only after its usage report is imported (Claude
+   Code `--output-format json`/`stream-json` result, a Claude Code transcript `.jsonl`, or generic JSON);
+   otherwise "not available".
+
+Screenshots are produced by `node scripts/agent-shots.mjs <project> <out>` (in `web/frontend`), which drives a
+scripted MCP client (`codemind/tests/agent_client.py`, a fixed call sequence, not an AI model) against a copy of
+the project.
 
 ## Output excerpt (`codemind/examples/sample_app`)
 
@@ -163,16 +266,19 @@ Entry points carry `metadata.entry_reason`: `main_block`, `cli_command`
 
 ```
 codemind/
-  cli/              argparse entry point (analyze, start, map-error, slice)
+  cli/              argparse entry point (analyze, start, map-error, slice, serve-agent, refresh, usage)
+  agent/serve.py    Phase 4 MCP stdio server: forwards tool calls to the running workspace
   core/ir/          node/edge model, JSON serialisation, validation
   core/graph/       builder (drives adapters), queries
   core/context/     Phase 3 engine: mapping, slice, retrieval, sessions, worker
+  core/agent/       Phase 4: tools, bundle engine, search, freshness/manifest, refresh, agent sessions,
+                    token measurement, usage import, run file
   adapters/base.py  LanguageAdapter: detect / parse / resolve / entry_points
                     + parse_trace / external_frame / tokens (Phase 3, optional)
   adapters/python/  tree-sitter extraction, scope-aware resolution, trace parser, tokens
   server/           Rust workspace server (axum), spawns the context worker
   web/frontend/     React map + Error panel; web/static is the built bundle
   schemas/          graph.schema.json
-  examples/         sample_app used by tests
+  examples/         sample_app; agent_demo, polyglot_app (constructed Phase 4 fixtures)
   tests/            incl. fixtures/traces (all constructed, see its README)
 ```

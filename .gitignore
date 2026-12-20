@@ -17,3 +17,15 @@ mindmap.md
 Thumbs.db
 .vscode/
 .idea/
+
+# Rust build output
+codemind/server/target/
+
+# Frontend dependencies (the built UI in codemind/web/static is committed)
+codemind/web/frontend/node_modules/
+codemind/web/frontend/test-results/
+codemind/web/frontend/playwright-report/
+
+# Phase 4 evaluation run outputs (raw logs stay local until reviewed)
+eval/phase4/runs/
+

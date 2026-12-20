@@ -41,6 +41,18 @@ def _parser() -> argparse.ArgumentParser:
     c.add_argument("--max-functions", type=int, default=None, help="Function budget, 1-100 (default 12).")
     c.add_argument("--max-lines", type=int, default=None, help="Line budget, 20-5000 (default 300).")
     c.add_argument("--json", action="store_true", help="Emit the slice as JSON (default: a short summary).")
+    g = sub.add_parser("serve-agent", help="Serve CodeMind's read-only tools to an MCP agent over stdio "
+                                           "(needs a running `codemind start` for the same project).")
+    g.add_argument("--root", default=".", help="Repository root (default: current directory).")
+    r = sub.add_parser("refresh", help="Re-analyse the project in the running workspace and report what changed.")
+    r.add_argument("--root", default=".", help="Repository root (default: current directory).")
+    r.add_argument("--json", action="store_true", help="Emit the refresh report as JSON.")
+    u = sub.add_parser("usage", help="Agent-reported token usage.")
+    usub = u.add_subparsers(dest="usage_command", required=True)
+    ui = usub.add_parser("import", help="Attach an agent's own usage report to an agent session.")
+    ui.add_argument("file", help="Usage report (Claude Code result/stream JSON, transcript JSONL, or generic JSON).")
+    ui.add_argument("--session", required=True, help="Agent session id (ag-...), as shown in the Inspector.")
+    ui.add_argument("--root", default=".", help="Repository root (default: current directory).")
     return p
 
 
@@ -222,8 +234,69 @@ def analyze(path_arg: str, output: str | None) -> int:
     return EXIT_OK
 
 
+EXIT_NOT_RUNNING = 5
+
+
+def _workspace(root_arg: str, path: str, body: dict) -> dict | int:
+    from codemind.agent.serve import workspace_post
+
+    root = Path(root_arg)
+    if not root.is_dir():
+        _err(f"path is not a directory: {root_arg}")
+        return EXIT_USAGE
+    try:
+        status, resp = workspace_post(root.resolve(), path, body)
+    except ConnectionError:
+        _err(f"no running CodeMind workspace for {root.resolve()}; run `codemind start {root_arg}` first")
+        return EXIT_NOT_RUNNING
+    if status != 200:
+        err = resp.get("error", {})
+        _err(f"{err.get('code', status)}: {err.get('message', '')}")
+        return EXIT_USAGE
+    return resp
+
+
+def refresh_cmd(args) -> int:
+    rep = _workspace(args.root, "/api/agent/refresh", {})
+    if isinstance(rep, int):
+        return rep
+    if args.json:
+        _emit_json(rep)
+        return EXIT_OK
+    gc, f = rep["graph_change"], rep["files"]
+    n, e = gc["nodes"], gc["edges"]
+    print(f"graph revision: {rep['graph_revision_before']} -> {rep['graph_revision_after']}"
+          f"{'' if rep['changed'] else '  (unchanged)'}   {rep['duration_ms']} ms")
+    print(f"files: {f['analysed']} analysed, +{len(f['added'])} -{len(f['removed'])} ~{len(f['modified'])}")
+    print(f"nodes: +{len(n['added'])} -{len(n['removed'])} ~{len(n['changed'])}   "
+          f"edges: +{e['added']['total']} -{e['removed']['total']}")
+    for s in rep.get("stale_files_after", []):
+        print(f"stale after refresh: {s['path']} ({s['reason']})")
+    print(rep["statement"])
+    return EXIT_OK
+
+
+def usage_import_cmd(args) -> int:
+    text = _read_input(args.file)
+    if text is None:
+        return EXIT_USAGE
+    rep = _workspace(args.root, "/api/agent/usage", {"id": args.session, "text": text, "name": Path(args.file).name})
+    if isinstance(rep, int):
+        return rep
+    _emit_json(rep["usage"])
+    return EXIT_OK
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
+    if args.command == "serve-agent":
+        from codemind.agent.serve import main as serve_main
+
+        return serve_main(args.root)
+    if args.command == "refresh":
+        return refresh_cmd(args)
+    if args.command == "usage":
+        return usage_import_cmd(args)
     if args.command == "analyze":
         return analyze(args.path, args.output)
     if args.command == "map-error":

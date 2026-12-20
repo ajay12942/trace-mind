@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/dev/agent_demo/inventory/orders.py", line 17, in place_orders
+    return [place_order(stock, sku, qty) for sku, qty in lines]
+  File "/home/dev/agent_demo/inventory/orders.py", line 12, in place_order
+    left = reserve(stock, sku, qty)
+  File "/home/dev/agent_demo/inventory/stock.py", line 16, in reserve
+    raise OutOfStock(f"{sku}: requested {qty}, available {stock[sku]}")
+inventory.errors.OutOfStock: apple: requested 5, available 5

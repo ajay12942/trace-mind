@@ -861,7 +861,7 @@
           0
         ]
       },
-      "signature": "def main(argv=None) -> int"
+      "signature": "def main(argv=5) -> int"
     },
     {
       "entry_point": false,

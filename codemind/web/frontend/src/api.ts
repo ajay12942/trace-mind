@@ -15,6 +15,107 @@ export interface Health {
   };
   /** Phase 3: whether the context-engine worker is running (error mapping, slices). */
   context_engine?: boolean;
+  /** Phase 4: bumped whenever the graph is replaced by a refresh. */
+  graph_version?: number;
+  /** Phase 4: whether agent connections are enabled (started by `codemind start`). */
+  agent_routes?: boolean;
+}
+
+// ------------------------------------------------------------------ agent sessions (Phase 4)
+
+export interface GraphInfo {
+  graph_revision: string;
+  analysed_at: string;
+  languages: string[];
+}
+
+export interface SessionSummary {
+  id: string;
+  status: 'active' | 'ended';
+  created_at: string;
+  ended_at: string | null;
+  ended_reason: string | null;
+  client: { name?: string; version?: string; title?: string };
+  calls: number;
+  chars: number;
+  est_tokens: number;
+  log_path: string | null;
+}
+
+export interface Measure {
+  chars: number;
+  est_tokens: number;
+  sections: Record<'source' | 'relationships' | 'metadata', { chars: number; est_tokens: number }>;
+}
+
+export interface CallEntry {
+  seq: number;
+  time: string;
+  duration_ms: number;
+  tool: string;
+  input: Record<string, unknown>;
+  status: 'ok' | 'error';
+  error_code: string | null;
+  summary: string;
+  sizes: Measure;
+  returned: { full?: string[]; relevant?: string[]; files?: string[]; edges?: number };
+  whole_files_new: string[];
+}
+
+export interface UsageRecord {
+  seq: number;
+  imported_at: string;
+  source: string;
+  source_name?: string;
+  agent?: string | null;
+  agent_version?: string | null;
+  model?: string | null;
+  input_tokens: number | null;
+  output_tokens: number | null;
+  cache_read_tokens: number | null;
+  cache_write_tokens: number | null;
+  [key: string]: unknown;
+}
+
+export interface Figures {
+  estimator: string;
+  estimator_label: string;
+  codemind_retrieval: {
+    label: string;
+    chars: number;
+    est_tokens: number;
+    calls: number;
+    by_tool: Record<string, { calls: number; chars: number; errors: number; est_tokens: number }>;
+    by_section: Record<string, { chars: number; est_tokens: number }>;
+  };
+  whole_file_reference: { label: string; files: number; chars: number; est_tokens: number; paths: string[] };
+  agent_reported: { label: string; available: boolean; imports: UsageRecord[] };
+}
+
+export interface SessionDetail extends SessionSummary {
+  history: CallEntry[];
+  figures: Figures;
+  inspected: { node: string; seq: number }[];
+  relevant: { node: string; seq: number }[];
+  files: { path: string; seq: number }[];
+  relationships: (CtxEdge & { seq: number })[];
+  graph: GraphInfo;
+  stale_files: { path: string; reason: string }[];
+}
+
+export interface RefreshReport {
+  graph_revision_before: string;
+  graph_revision_after: string;
+  changed: boolean;
+  duration_ms: number;
+  files: { analysed: number; added: string[]; removed: string[]; modified: string[] };
+  graph_change: {
+    nodes: { added: string[]; removed: string[]; changed: string[] };
+    edges: { added: { total: number }; removed: { total: number }; truncated: boolean };
+  };
+  stale_files_after: { path: string; reason: string }[];
+  statement: string;
+  graph_version?: number;
 }
 
 export interface RelatedEntry {
@@ -188,4 +289,17 @@ export const api = {
       `/api/source?path=${enc(path)}` + (start ? `&start=${start}` : '') + (end ? `&end=${end}` : ''),
     ),
   files: () => get<{ files: FileEntry[]; truncated: boolean }>('/api/files'),
+};
+
+/** Inspector routes: need the sign-in cookie set by the one-time link `codemind start` prints. */
+export const agentApi = {
+  whoami: () => get<{ authenticated: boolean; agent_routes: boolean }>('/api/ui/whoami'),
+  sessions: () => get<{ sessions: SessionSummary[]; active: string | null; graph: GraphInfo }>('/api/ui/agent/sessions'),
+  session: (id: string) => get<SessionDetail>(`/api/ui/agent/sessions/${enc(id)}`),
+  result: (id: string, seq: number) =>
+    get<{ session: string; seq: number; text: string }>(`/api/ui/agent/sessions/${enc(id)}/calls/${seq}`),
+  end: (id: string) => post<{ ended: string }>(`/api/ui/agent/sessions/${enc(id)}/end`, {}),
+  usage: (id: string, text: string, name: string) =>
+    post<{ usage: UsageRecord }>(`/api/ui/agent/sessions/${enc(id)}/usage`, { text, name }),
+  refresh: () => post<RefreshReport>('/api/ui/refresh', {}),
 };

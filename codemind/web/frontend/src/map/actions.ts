@@ -11,6 +11,7 @@ export type Selection =
   | { kind: 'node'; id: string; line?: number; nonce: number; scroll?: 'range' | 'nearest' }
   | { kind: 'edge'; id: string }
   | { kind: 'path'; path: string }
+  | { kind: 'agentcall'; session: string; seq: number }
   | null;
 
 export interface SelectOptions {

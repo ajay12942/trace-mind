@@ -75,7 +75,8 @@ async fn main() -> ExitCode {
         Some(py) => engine::Engine::start(py, &args.graph),
         None => engine::Engine::disabled("context engine not configured (start the server with --engine-python)"),
     };
-    let state = Arc::new(api::AppState::new(graph, root, addr.port(), engine));
+    let auth = api::Auth::from_env();
+    let state = Arc::new(api::AppState::with_auth(graph, root, addr.port(), engine, auth));
     let app = api::router(state, args.static_dir);
 
     println!("CODEMIND_LISTENING {addr}");

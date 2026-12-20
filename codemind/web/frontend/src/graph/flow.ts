@@ -23,6 +23,8 @@ export type MapNodeData = {
   status?: RuntimeStatus;
   /** Phase 3 context overlay (error mapping certainty, slice membership); set by App. */
   ctx?: NodeMark;
+  /** Phase 4 agent overlay: returned to the agent in full, shown as relevant, or a container of either. */
+  agent?: 'full' | 'relevant' | 'contains';
   [key: string]: unknown;
 };
 
