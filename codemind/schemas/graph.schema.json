@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codemind:schema:graph:0.1",
+  "title": "CodeMind code graph",
+  "description": "Language-independent graph of a repository's structure and relationships. Positions: lines are 1-based, columns are 0-based Unicode code-point offsets, range end is exclusive.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project", "nodes", "edges"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["root", "languages"],
+      "properties": {
+        "root": { "type": "string", "minLength": 1, "description": "Absolute POSIX-style path of the analysed root." },
+        "languages": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/language" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+    "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" } }
+  },
+  "$defs": {
+    "language": { "type": "string", "pattern": "^[a-z][a-z0-9_+#-]*$" },
+    "node_id": {
+      "type": "string",
+      "description": "language:relative_path[::qualified_name]. File nodes omit '::qualified_name'. External nodes use the reserved path '<external>'.",
+      "pattern": "^[a-z][a-z0-9_+#-]*:[^\\s]+$"
+    },
+    "position": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "integer", "minimum": 1 },
+        { "type": "integer", "minimum": 0 }
+      ],
+      "items": false,
+      "minItems": 2
+    },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "$ref": "#/$defs/position" },
+        "end": { "$ref": "#/$defs/position" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Adapter-specific extras (e.g. decorators, entry-point reason, unresolved call text). Values are JSON scalars or arrays of strings.",
+      "additionalProperties": {
+        "oneOf": [
+          { "type": ["string", "integer", "boolean", "null"] },
+          { "type": "array", "items": { "type": "string" } }
+        ]
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "language", "name", "file", "range", "signature", "entry_point"],
+      "properties": {
+        "id": { "$ref": "#/$defs/node_id" },
+        "kind": {
+          "enum": ["module", "file", "function", "class", "variable", "branch", "loop", "external"]
+        },
+        "language": { "$ref": "#/$defs/language" },
+        "name": { "type": "string", "minLength": 1 },
+        "file": { "type": ["string", "null"], "description": "Relative POSIX path from project root; null only for external nodes." },
+        "range": { "oneOf": [{ "$ref": "#/$defs/range" }, { "type": "null" }] },
+        "signature": { "type": ["string", "null"] },
+        "entry_point": { "type": "boolean" },
+        "metadata": { "$ref": "#/$defs/metadata" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "not": { "const": "external" } } } },
+          "then": {
+            "properties": {
+              "file": { "type": "string" },
+              "range": { "$ref": "#/$defs/range" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "external" } } },
+          "then": {
+            "properties": {
+              "file": { "type": "null" },
+              "range": { "type": "null" },
+              "entry_point": { "const": false }
+            }
+          }
+        }
+      ]
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "kind", "provenance", "site"],
+      "properties": {
+        "from": { "$ref": "#/$defs/node_id" },
+        "to": { "$ref": "#/$defs/node_id" },
+        "kind": {
+          "enum": ["contains", "calls", "imports", "reads", "writes", "returns_to", "raises"]
+        },
+        "provenance": {
+          "enum": ["static", "inferred", "observed"],
+          "description": "static: confirmed from syntax and resolved symbols. inferred: heuristic or unresolved. observed: seen at runtime (not emitted in Phase 1)."
+        },
+        "site": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file", "line"],
+              "properties": {
+                "file": { "type": "string" },
+                "line": { "type": "integer", "minimum": 1 }
+              }
+            },
+            { "type": "null" }
+          ]
+        },
+        "metadata": { "$ref": "#/$defs/metadata" }
+      }
+    }
+  }
+}

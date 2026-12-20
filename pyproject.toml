@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codemind"
+version = "0.1.0"
+description = "Language-independent code intelligence graph (Phase 1: graph core)"
+requires-python = ">=3.11"
+dependencies = [
+    "tree-sitter>=0.23",
+    "tree-sitter-language-pack>=0.6",
+    "jsonschema>=4.18",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mcp>=1.10"]
+agent = ["mcp>=1.10"]
+
+[project.scripts]
+codemind = "codemind.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["codemind*"]
+exclude = ["codemind.examples*", "codemind.tests*"]
+
+[tool.setuptools.package-data]
+"codemind.schemas" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["codemind/tests"]

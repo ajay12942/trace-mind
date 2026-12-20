@@ -1,0 +1,24 @@
+# CONSTRUCTED EXAMPLE: written by hand from codemind/examples/sample_app, not captured from a run.
+# Scenario: main() is handed a radius that reached Circle.area as a string.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\deploy\sample_app\app\main.py", line 35, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\deploy\sample_app\app\main.py", line 30, in main
+    print(json.dumps(build_report(radius)))
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "C:\deploy\sample_app\app\main.py", line 12, in build_report
+    return {"name": slugify("My Circle"), "text": circle.describe()}
+                                                  ^^^^^^^^^^^^^^^^^
+  File "C:\deploy\sample_app\app\models.py", line 18, in describe
+    return f"circle r={self.radius} area={self.area():.2f} root={math.sqrt(self.radius):.2f}"
+                                          ^^^^^^^^^^^
+  File "C:\deploy\sample_app\app\models.py", line 15, in area
+    return math.pi * self.square(self.radius)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\deploy\sample_app\app\models.py", line 12, in square
+    return x * x
+           ~~^~~
+TypeError: can't multiply sequence by non-int of type 'str'

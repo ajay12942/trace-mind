@@ -1,0 +1,4414 @@
+{
+  "edges": [
+    {
+      "from": "python:fossology_client.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 14
+      },
+      "to": "python:<external>::httpx"
+    },
+    {
+      "from": "python:fossology_client.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 10
+      },
+      "to": "python:<external>::logging"
+    },
+    {
+      "from": "python:fossology_client.py",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 16
+      },
+      "to": "python:<external>::logging.getLogger"
+    },
+    {
+      "from": "python:fossology_client.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 11
+      },
+      "to": "python:<external>::pathlib"
+    },
+    {
+      "from": "python:fossology_client.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 35
+      },
+      "to": "python:<external>::re"
+    },
+    {
+      "from": "python:fossology_client.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 12
+      },
+      "to": "python:<external>::typing"
+    },
+    {
+      "from": "python:fossology_client.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 19
+      },
+      "to": "python:fossology_client.py::FossologyClient"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 22
+      },
+      "to": "python:fossology_client.py::FossologyClient.__init__"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 48
+      },
+      "to": "python:fossology_client.py::FossologyClient._client"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 56
+      },
+      "to": "python:fossology_client.py::FossologyClient._get"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 68
+      },
+      "to": "python:fossology_client.py::FossologyClient._get_raw"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 62
+      },
+      "to": "python:fossology_client.py::FossologyClient._post_json"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 82
+      },
+      "to": "python:fossology_client.py::FossologyClient.create_folder"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 315
+      },
+      "to": "python:fossology_client.py::FossologyClient.download_report"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 296
+      },
+      "to": "python:fossology_client.py::FossologyClient.generate_report"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 288
+      },
+      "to": "python:fossology_client.py::FossologyClient.get_job"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 78
+      },
+      "to": "python:fossology_client.py::FossologyClient.list_folders"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 281
+      },
+      "to": "python:fossology_client.py::FossologyClient.list_jobs"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 107
+      },
+      "to": "python:fossology_client.py::FossologyClient.list_uploads"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 238
+      },
+      "to": "python:fossology_client.py::FossologyClient.trigger_analysis"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 114
+      },
+      "to": "python:fossology_client.py::FossologyClient.upload_file"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 156
+      },
+      "to": "python:fossology_client.py::FossologyClient.upload_from_url"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 182
+      },
+      "to": "python:fossology_client.py::FossologyClient.upload_vcs"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.__init__",
+      "kind": "calls",
+      "metadata": {
+        "callee": "base_url.rstrip",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 36
+      },
+      "to": "python:<external>::<unresolved>.rstrip"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.__init__",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 37
+      },
+      "to": "python:<external>::re.sub"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient._client",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 49
+      },
+      "to": "python:<external>::httpx.AsyncClient"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient._get",
+      "kind": "calls",
+      "metadata": {
+        "callee": "c.get",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 58
+      },
+      "to": "python:<external>::<unresolved>.get"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient._get",
+      "kind": "calls",
+      "metadata": {
+        "callee": "r.json",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 60
+      },
+      "to": "python:<external>::<unresolved>.json"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient._get",
+      "kind": "calls",
+      "metadata": {
+        "callee": "r.raise_for_status",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 59
+      },
+      "to": "python:<external>::<unresolved>.raise_for_status"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient._get",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 57
+      },
+      "to": "python:fossology_client.py::FossologyClient._client"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient._get_raw",
+      "kind": "calls",
+      "metadata": {
+        "callee": "c.get",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 70
+      },
+      "to": "python:<external>::<unresolved>.get"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient._get_raw",
+      "kind": "calls",
+      "metadata": {
+        "callee": "r.raise_for_status",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 71
+      },
+      "to": "python:<external>::<unresolved>.raise_for_status"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient._get_raw",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 69
+      },
+      "to": "python:fossology_client.py::FossologyClient._client"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient._post_json",
+      "kind": "calls",
+      "metadata": {
+        "callee": "r.json",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 66
+      },
+      "to": "python:<external>::<unresolved>.json"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient._post_json",
+      "kind": "calls",
+      "metadata": {
+        "callee": "c.post",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 64
+      },
+      "to": "python:<external>::<unresolved>.post"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient._post_json",
+      "kind": "calls",
+      "metadata": {
+        "callee": "r.raise_for_status",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 65
+      },
+      "to": "python:<external>::<unresolved>.raise_for_status"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient._post_json",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 63
+      },
+      "to": "python:fossology_client.py::FossologyClient._client"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.create_folder",
+      "kind": "calls",
+      "metadata": {
+        "callee": "r.json",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 101
+      },
+      "to": "python:<external>::<unresolved>.json"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.create_folder",
+      "kind": "calls",
+      "metadata": {
+        "callee": "c.post",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 99
+      },
+      "to": "python:<external>::<unresolved>.post"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.create_folder",
+      "kind": "calls",
+      "metadata": {
+        "callee": "r.raise_for_status",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 100
+      },
+      "to": "python:<external>::<unresolved>.raise_for_status"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.create_folder",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 98
+      },
+      "to": "python:fossology_client.py::FossologyClient._client"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.download_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 317
+      },
+      "to": "python:fossology_client.py::FossologyClient._get_raw"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.generate_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 313
+      },
+      "to": "python:fossology_client.py::FossologyClient._get"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.get_job",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 290
+      },
+      "to": "python:fossology_client.py::FossologyClient._get"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.list_folders",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 80
+      },
+      "to": "python:fossology_client.py::FossologyClient._get"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.list_jobs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 286
+      },
+      "to": "python:fossology_client.py::FossologyClient._get"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.list_uploads",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 112
+      },
+      "to": "python:fossology_client.py::FossologyClient._get"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.trigger_analysis",
+      "kind": "calls",
+      "metadata": {
+        "callee": "r.json",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 279
+      },
+      "to": "python:<external>::<unresolved>.json"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.trigger_analysis",
+      "kind": "calls",
+      "metadata": {
+        "callee": "c.post",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 277
+      },
+      "to": "python:<external>::<unresolved>.post"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.trigger_analysis",
+      "kind": "calls",
+      "metadata": {
+        "callee": "r.raise_for_status",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 278
+      },
+      "to": "python:<external>::<unresolved>.raise_for_status"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.trigger_analysis",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 276
+      },
+      "to": "python:fossology_client.py::FossologyClient._client"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.upload_file",
+      "kind": "calls",
+      "metadata": {
+        "callee": "path.is_file",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 138
+      },
+      "to": "python:<external>::<unresolved>.is_file"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.upload_file",
+      "kind": "calls",
+      "metadata": {
+        "callee": "r.json",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 154
+      },
+      "to": "python:<external>::<unresolved>.json"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.upload_file",
+      "kind": "calls",
+      "metadata": {
+        "callee": "path.open",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 141
+      },
+      "to": "python:<external>::<unresolved>.open"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.upload_file",
+      "kind": "calls",
+      "metadata": {
+        "callee": "c.post",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 152
+      },
+      "to": "python:<external>::<unresolved>.post"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.upload_file",
+      "kind": "calls",
+      "metadata": {
+        "callee": "r.raise_for_status",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 153
+      },
+      "to": "python:<external>::<unresolved>.raise_for_status"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 139
+      },
+      "to": "python:<external>::builtins.FileNotFoundError"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 145
+      },
+      "to": "python:<external>::builtins.str"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 137
+      },
+      "to": "python:<external>::pathlib.Path"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 151
+      },
+      "to": "python:fossology_client.py::FossologyClient._client"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.upload_from_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 180
+      },
+      "to": "python:fossology_client.py::FossologyClient._post_json"
+    },
+    {
+      "from": "python:fossology_client.py::FossologyClient.upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "fossology_client.py",
+        "line": 232
+      },
+      "to": "python:fossology_client.py::FossologyClient._post_json"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "metadata": {
+        "callee": "mcp.tool",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 132
+      },
+      "to": "python:<external>::<unresolved>.tool"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "metadata": {
+        "callee": "mcp.tool",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 147
+      },
+      "to": "python:<external>::<unresolved>.tool"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "metadata": {
+        "callee": "mcp.tool",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 177
+      },
+      "to": "python:<external>::<unresolved>.tool"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "metadata": {
+        "callee": "mcp.tool",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 193
+      },
+      "to": "python:<external>::<unresolved>.tool"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "metadata": {
+        "callee": "mcp.tool",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 235
+      },
+      "to": "python:<external>::<unresolved>.tool"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "metadata": {
+        "callee": "mcp.tool",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 282
+      },
+      "to": "python:<external>::<unresolved>.tool"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "metadata": {
+        "callee": "mcp.tool",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 350
+      },
+      "to": "python:<external>::<unresolved>.tool"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "metadata": {
+        "callee": "mcp.tool",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 409
+      },
+      "to": "python:<external>::<unresolved>.tool"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "metadata": {
+        "callee": "mcp.tool",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 425
+      },
+      "to": "python:<external>::<unresolved>.tool"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "metadata": {
+        "callee": "mcp.tool",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 447
+      },
+      "to": "python:<external>::<unresolved>.tool"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "metadata": {
+        "callee": "mcp.tool",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 475
+      },
+      "to": "python:<external>::<unresolved>.tool"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 14
+      },
+      "to": "python:<external>::json"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 15
+      },
+      "to": "python:<external>::logging"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 37
+      },
+      "to": "python:<external>::logging.basicConfig"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 42
+      },
+      "to": "python:<external>::logging.getLogger"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 20
+      },
+      "to": "python:<external>::mcp.server.fastmcp"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 47
+      },
+      "to": "python:<external>::mcp.server.fastmcp.FastMCP"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 16
+      },
+      "to": "python:<external>::os"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 495
+      },
+      "to": "python:<external>::pathlib"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 21
+      },
+      "to": "python:<external>::pydantic"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 17
+      },
+      "to": "python:<external>::sys"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 18
+      },
+      "to": "python:<external>::typing"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 23
+      },
+      "to": "python:fossology_client.py"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 74
+      },
+      "to": "python:server.py::_UploadConfirmation"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 113
+      },
+      "to": "python:server.py::_file_plan"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 62
+      },
+      "to": "python:server.py::_fmt"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 50
+      },
+      "to": "python:server.py::_get_client"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 81
+      },
+      "to": "python:server.py::_url_plan"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 96
+      },
+      "to": "python:server.py::_vcs_plan"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 147
+      },
+      "to": "python:server.py::create_folder"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 475
+      },
+      "to": "python:server.py::download_report"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 447
+      },
+      "to": "python:server.py::generate_report"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 425
+      },
+      "to": "python:server.py::get_job_status"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 132
+      },
+      "to": "python:server.py::list_folders"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 409
+      },
+      "to": "python:server.py::list_jobs"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 177
+      },
+      "to": "python:server.py::list_uploads"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 518
+      },
+      "to": "python:server.py::main"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 512
+      },
+      "to": "python:server.py::main"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 350
+      },
+      "to": "python:server.py::trigger_analysis"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 193
+      },
+      "to": "python:server.py::upload_file"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 235
+      },
+      "to": "python:server.py::upload_from_url"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 282
+      },
+      "to": "python:server.py::upload_vcs"
+    },
+    {
+      "from": "python:server.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 24
+      },
+      "to": "python:validators.py"
+    },
+    {
+      "from": "python:server.py::_UploadConfirmation",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 75
+      },
+      "to": "python:<external>::pydantic.Field"
+    },
+    {
+      "from": "python:server.py::_fmt",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 64
+      },
+      "to": "python:<external>::json.dumps"
+    },
+    {
+      "from": "python:server.py::_get_client",
+      "kind": "calls",
+      "metadata": {
+        "callee": "os.environ.get(\"FOSSOLOGY_VERIFY_SSL\",\"true\").lower",
+        "reason": "unknown_receiver"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 58
+      },
+      "to": "python:<external>::<unresolved>.lower"
+    },
+    {
+      "from": "python:server.py::_get_client",
+      "kind": "calls",
+      "metadata": {
+        "callee": "os.environ.get(\"FOSSOLOGY_URL\",\"\").strip",
+        "reason": "unknown_receiver"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 52
+      },
+      "to": "python:<external>::<unresolved>.strip"
+    },
+    {
+      "from": "python:server.py::_get_client",
+      "kind": "calls",
+      "metadata": {
+        "callee": "os.environ.get(\"FOSSOLOGY_TOKEN\",\"\").strip",
+        "reason": "unknown_receiver"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 53
+      },
+      "to": "python:<external>::<unresolved>.strip"
+    },
+    {
+      "from": "python:server.py::_get_client",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 55
+      },
+      "to": "python:<external>::builtins.RuntimeError"
+    },
+    {
+      "from": "python:server.py::_get_client",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 52
+      },
+      "to": "python:<external>::os.environ.get"
+    },
+    {
+      "from": "python:server.py::_get_client",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 53
+      },
+      "to": "python:<external>::os.environ.get"
+    },
+    {
+      "from": "python:server.py::_get_client",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 58
+      },
+      "to": "python:<external>::os.environ.get"
+    },
+    {
+      "from": "python:server.py::_get_client",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 59
+      },
+      "to": "python:fossology_client.py::FossologyClient"
+    },
+    {
+      "from": "python:server.py::create_folder",
+      "kind": "calls",
+      "metadata": {
+        "callee": "client.create_folder",
+        "reason": "name_match"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 168
+      },
+      "to": "python:fossology_client.py::FossologyClient.create_folder"
+    },
+    {
+      "from": "python:server.py::create_folder",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 169
+      },
+      "to": "python:server.py::_fmt"
+    },
+    {
+      "from": "python:server.py::create_folder",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 167
+      },
+      "to": "python:server.py::_get_client"
+    },
+    {
+      "from": "python:server.py::create_folder",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 164
+      },
+      "to": "python:validators.py::validate_create_folder"
+    },
+    {
+      "from": "python:server.py::download_report",
+      "kind": "calls",
+      "metadata": {
+        "callee": "content.decode",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 502
+      },
+      "to": "python:<external>::<unresolved>.decode"
+    },
+    {
+      "from": "python:server.py::download_report",
+      "kind": "calls",
+      "metadata": {
+        "callee": "Path(save_path).parent.mkdir",
+        "reason": "unknown_receiver"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 497
+      },
+      "to": "python:<external>::<unresolved>.mkdir"
+    },
+    {
+      "from": "python:server.py::download_report",
+      "kind": "calls",
+      "metadata": {
+        "callee": "Path(save_path).write_bytes",
+        "reason": "unknown_receiver"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 498
+      },
+      "to": "python:<external>::<unresolved>.write_bytes"
+    },
+    {
+      "from": "python:server.py::download_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 499
+      },
+      "to": "python:<external>::builtins.len"
+    },
+    {
+      "from": "python:server.py::download_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 504
+      },
+      "to": "python:<external>::builtins.len"
+    },
+    {
+      "from": "python:server.py::download_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 497
+      },
+      "to": "python:<external>::pathlib.Path"
+    },
+    {
+      "from": "python:server.py::download_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 498
+      },
+      "to": "python:<external>::pathlib.Path"
+    },
+    {
+      "from": "python:server.py::download_report",
+      "kind": "calls",
+      "metadata": {
+        "callee": "client.download_report",
+        "reason": "name_match"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 492
+      },
+      "to": "python:fossology_client.py::FossologyClient.download_report"
+    },
+    {
+      "from": "python:server.py::download_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 491
+      },
+      "to": "python:server.py::_get_client"
+    },
+    {
+      "from": "python:server.py::download_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 490
+      },
+      "to": "python:validators.py::validate_download_report"
+    },
+    {
+      "from": "python:server.py::generate_report",
+      "kind": "calls",
+      "metadata": {
+        "callee": "client.generate_report",
+        "reason": "name_match"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 471
+      },
+      "to": "python:fossology_client.py::FossologyClient.generate_report"
+    },
+    {
+      "from": "python:server.py::generate_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 472
+      },
+      "to": "python:server.py::_fmt"
+    },
+    {
+      "from": "python:server.py::generate_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 470
+      },
+      "to": "python:server.py::_get_client"
+    },
+    {
+      "from": "python:server.py::generate_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 469
+      },
+      "to": "python:validators.py::validate_generate_report"
+    },
+    {
+      "from": "python:server.py::get_job_status",
+      "kind": "calls",
+      "metadata": {
+        "callee": "client.get_job",
+        "reason": "name_match"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 438
+      },
+      "to": "python:fossology_client.py::FossologyClient.get_job"
+    },
+    {
+      "from": "python:server.py::get_job_status",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 439
+      },
+      "to": "python:server.py::_fmt"
+    },
+    {
+      "from": "python:server.py::get_job_status",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 437
+      },
+      "to": "python:server.py::_get_client"
+    },
+    {
+      "from": "python:server.py::list_folders",
+      "kind": "calls",
+      "metadata": {
+        "callee": "client.list_folders",
+        "reason": "name_match"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 143
+      },
+      "to": "python:fossology_client.py::FossologyClient.list_folders"
+    },
+    {
+      "from": "python:server.py::list_folders",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 144
+      },
+      "to": "python:server.py::_fmt"
+    },
+    {
+      "from": "python:server.py::list_folders",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 142
+      },
+      "to": "python:server.py::_get_client"
+    },
+    {
+      "from": "python:server.py::list_jobs",
+      "kind": "calls",
+      "metadata": {
+        "callee": "client.list_jobs",
+        "reason": "name_match"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 421
+      },
+      "to": "python:fossology_client.py::FossologyClient.list_jobs"
+    },
+    {
+      "from": "python:server.py::list_jobs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 422
+      },
+      "to": "python:server.py::_fmt"
+    },
+    {
+      "from": "python:server.py::list_jobs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 420
+      },
+      "to": "python:server.py::_get_client"
+    },
+    {
+      "from": "python:server.py::list_uploads",
+      "kind": "calls",
+      "metadata": {
+        "callee": "client.list_uploads",
+        "reason": "name_match"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 189
+      },
+      "to": "python:fossology_client.py::FossologyClient.list_uploads"
+    },
+    {
+      "from": "python:server.py::list_uploads",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 190
+      },
+      "to": "python:server.py::_fmt"
+    },
+    {
+      "from": "python:server.py::list_uploads",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 188
+      },
+      "to": "python:server.py::_get_client"
+    },
+    {
+      "from": "python:server.py::main",
+      "kind": "calls",
+      "metadata": {
+        "callee": "logger.info",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 513
+      },
+      "to": "python:<external>::<unresolved>.info"
+    },
+    {
+      "from": "python:server.py::main",
+      "kind": "calls",
+      "metadata": {
+        "callee": "mcp.run",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 514
+      },
+      "to": "python:<external>::<unresolved>.run"
+    },
+    {
+      "from": "python:server.py::trigger_analysis",
+      "kind": "calls",
+      "metadata": {
+        "callee": "client.trigger_analysis",
+        "reason": "name_match"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 400
+      },
+      "to": "python:fossology_client.py::FossologyClient.trigger_analysis"
+    },
+    {
+      "from": "python:server.py::trigger_analysis",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 406
+      },
+      "to": "python:server.py::_fmt"
+    },
+    {
+      "from": "python:server.py::trigger_analysis",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 381
+      },
+      "to": "python:server.py::_get_client"
+    },
+    {
+      "from": "python:server.py::trigger_analysis",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 380
+      },
+      "to": "python:validators.py::validate_trigger_analysis"
+    },
+    {
+      "from": "python:server.py::upload_file",
+      "kind": "calls",
+      "metadata": {
+        "callee": "ctx.elicit",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 219
+      },
+      "to": "python:<external>::<unresolved>.elicit"
+    },
+    {
+      "from": "python:server.py::upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 224
+      },
+      "to": "python:<external>::json.dumps"
+    },
+    {
+      "from": "python:server.py::upload_file",
+      "kind": "calls",
+      "metadata": {
+        "callee": "client.upload_file",
+        "reason": "name_match"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 226
+      },
+      "to": "python:fossology_client.py::FossologyClient.upload_file"
+    },
+    {
+      "from": "python:server.py::upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 220
+      },
+      "to": "python:server.py::_file_plan"
+    },
+    {
+      "from": "python:server.py::upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 232
+      },
+      "to": "python:server.py::_fmt"
+    },
+    {
+      "from": "python:server.py::upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 225
+      },
+      "to": "python:server.py::_get_client"
+    },
+    {
+      "from": "python:server.py::upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 215
+      },
+      "to": "python:validators.py::validate_upload_file"
+    },
+    {
+      "from": "python:server.py::upload_from_url",
+      "kind": "calls",
+      "metadata": {
+        "callee": "ctx.elicit",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 265
+      },
+      "to": "python:<external>::<unresolved>.elicit"
+    },
+    {
+      "from": "python:server.py::upload_from_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 270
+      },
+      "to": "python:<external>::json.dumps"
+    },
+    {
+      "from": "python:server.py::upload_from_url",
+      "kind": "calls",
+      "metadata": {
+        "callee": "client.upload_from_url",
+        "reason": "name_match"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 272
+      },
+      "to": "python:fossology_client.py::FossologyClient.upload_from_url"
+    },
+    {
+      "from": "python:server.py::upload_from_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 279
+      },
+      "to": "python:server.py::_fmt"
+    },
+    {
+      "from": "python:server.py::upload_from_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 271
+      },
+      "to": "python:server.py::_get_client"
+    },
+    {
+      "from": "python:server.py::upload_from_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 266
+      },
+      "to": "python:server.py::_url_plan"
+    },
+    {
+      "from": "python:server.py::upload_from_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 261
+      },
+      "to": "python:validators.py::validate_upload_from_url"
+    },
+    {
+      "from": "python:server.py::upload_vcs",
+      "kind": "calls",
+      "metadata": {
+        "callee": "ctx.elicit",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 323
+      },
+      "to": "python:<external>::<unresolved>.elicit"
+    },
+    {
+      "from": "python:server.py::upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 329
+      },
+      "to": "python:<external>::json.dumps"
+    },
+    {
+      "from": "python:server.py::upload_vcs",
+      "kind": "calls",
+      "metadata": {
+        "callee": "client.upload_vcs",
+        "reason": "name_match"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "server.py",
+        "line": 331
+      },
+      "to": "python:fossology_client.py::FossologyClient.upload_vcs"
+    },
+    {
+      "from": "python:server.py::upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 342
+      },
+      "to": "python:server.py::_fmt"
+    },
+    {
+      "from": "python:server.py::upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 330
+      },
+      "to": "python:server.py::_get_client"
+    },
+    {
+      "from": "python:server.py::upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 324
+      },
+      "to": "python:server.py::_vcs_plan"
+    },
+    {
+      "from": "python:server.py::upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "server.py",
+        "line": 318
+      },
+      "to": "python:validators.py::validate_upload_vcs"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 9
+      },
+      "to": "python:<external>::pathlib"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 8
+      },
+      "to": "python:<external>::re"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "imports",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 10
+      },
+      "to": "python:<external>::urllib.parse"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 45
+      },
+      "to": "python:validators.py::_check_len"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 37
+      },
+      "to": "python:validators.py::_require_nonempty"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 86
+      },
+      "to": "python:validators.py::_validate_folder_id"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 96
+      },
+      "to": "python:validators.py::_validate_public"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 52
+      },
+      "to": "python:validators.py::_validate_remote_url"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 105
+      },
+      "to": "python:validators.py::_validate_text"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 91
+      },
+      "to": "python:validators.py::_validate_upload_id"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 116
+      },
+      "to": "python:validators.py::validate_create_folder"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 199
+      },
+      "to": "python:validators.py::validate_download_report"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 188
+      },
+      "to": "python:validators.py::validate_generate_report"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 183
+      },
+      "to": "python:validators.py::validate_trigger_analysis"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 128
+      },
+      "to": "python:validators.py::validate_upload_file"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 145
+      },
+      "to": "python:validators.py::validate_upload_from_url"
+    },
+    {
+      "from": "python:validators.py",
+      "kind": "contains",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 160
+      },
+      "to": "python:validators.py::validate_upload_vcs"
+    },
+    {
+      "from": "python:validators.py::_check_len",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 47
+      },
+      "to": "python:<external>::builtins.ValueError"
+    },
+    {
+      "from": "python:validators.py::_check_len",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 46
+      },
+      "to": "python:<external>::builtins.len"
+    },
+    {
+      "from": "python:validators.py::_require_nonempty",
+      "kind": "calls",
+      "metadata": {
+        "callee": "value.strip",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "validators.py",
+        "line": 39
+      },
+      "to": "python:<external>::<unresolved>.strip"
+    },
+    {
+      "from": "python:validators.py::_require_nonempty",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 41
+      },
+      "to": "python:<external>::builtins.ValueError"
+    },
+    {
+      "from": "python:validators.py::_validate_folder_id",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 88
+      },
+      "to": "python:<external>::builtins.ValueError"
+    },
+    {
+      "from": "python:validators.py::_validate_public",
+      "kind": "calls",
+      "metadata": {
+        "callee": "public.strip().lower",
+        "reason": "unknown_receiver"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "validators.py",
+        "line": 97
+      },
+      "to": "python:<external>::<unresolved>.lower"
+    },
+    {
+      "from": "python:validators.py::_validate_public",
+      "kind": "calls",
+      "metadata": {
+        "callee": "public.strip",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "validators.py",
+        "line": 97
+      },
+      "to": "python:<external>::<unresolved>.strip"
+    },
+    {
+      "from": "python:validators.py::_validate_public",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 99
+      },
+      "to": "python:<external>::builtins.ValueError"
+    },
+    {
+      "from": "python:validators.py::_validate_public",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 100
+      },
+      "to": "python:<external>::builtins.sorted"
+    },
+    {
+      "from": "python:validators.py::_validate_remote_url",
+      "kind": "calls",
+      "metadata": {
+        "callee": "parsed.scheme.lower",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "validators.py",
+        "line": 69
+      },
+      "to": "python:<external>::<unresolved>.lower"
+    },
+    {
+      "from": "python:validators.py::_validate_remote_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 67
+      },
+      "to": "python:<external>::builtins.ValueError"
+    },
+    {
+      "from": "python:validators.py::_validate_remote_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 70
+      },
+      "to": "python:<external>::builtins.ValueError"
+    },
+    {
+      "from": "python:validators.py::_validate_remote_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 75
+      },
+      "to": "python:<external>::builtins.ValueError"
+    },
+    {
+      "from": "python:validators.py::_validate_remote_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 79
+      },
+      "to": "python:<external>::builtins.ValueError"
+    },
+    {
+      "from": "python:validators.py::_validate_remote_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 72
+      },
+      "to": "python:<external>::builtins.sorted"
+    },
+    {
+      "from": "python:validators.py::_validate_remote_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 65
+      },
+      "to": "python:<external>::urllib.parse.urlparse"
+    },
+    {
+      "from": "python:validators.py::_validate_remote_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 62
+      },
+      "to": "python:validators.py::_check_len"
+    },
+    {
+      "from": "python:validators.py::_validate_remote_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 61
+      },
+      "to": "python:validators.py::_require_nonempty"
+    },
+    {
+      "from": "python:validators.py::_validate_text",
+      "kind": "calls",
+      "metadata": {
+        "callee": "value.strip",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "validators.py",
+        "line": 107
+      },
+      "to": "python:<external>::<unresolved>.strip"
+    },
+    {
+      "from": "python:validators.py::_validate_text",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 108
+      },
+      "to": "python:validators.py::_check_len"
+    },
+    {
+      "from": "python:validators.py::_validate_upload_id",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 93
+      },
+      "to": "python:<external>::builtins.ValueError"
+    },
+    {
+      "from": "python:validators.py::validate_create_folder",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 123
+      },
+      "to": "python:validators.py::_check_len"
+    },
+    {
+      "from": "python:validators.py::validate_create_folder",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 122
+      },
+      "to": "python:validators.py::_require_nonempty"
+    },
+    {
+      "from": "python:validators.py::validate_create_folder",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 121
+      },
+      "to": "python:validators.py::_validate_folder_id"
+    },
+    {
+      "from": "python:validators.py::validate_create_folder",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 124
+      },
+      "to": "python:validators.py::_validate_text"
+    },
+    {
+      "from": "python:validators.py::validate_download_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 201
+      },
+      "to": "python:<external>::builtins.ValueError"
+    },
+    {
+      "from": "python:validators.py::validate_generate_report",
+      "kind": "calls",
+      "metadata": {
+        "callee": "_require_nonempty(report_format,\"report_format\").lower",
+        "reason": "unknown_receiver"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "validators.py",
+        "line": 190
+      },
+      "to": "python:<external>::<unresolved>.lower"
+    },
+    {
+      "from": "python:validators.py::validate_generate_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 192
+      },
+      "to": "python:<external>::builtins.ValueError"
+    },
+    {
+      "from": "python:validators.py::validate_generate_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 193
+      },
+      "to": "python:<external>::builtins.sorted"
+    },
+    {
+      "from": "python:validators.py::validate_generate_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 190
+      },
+      "to": "python:validators.py::_require_nonempty"
+    },
+    {
+      "from": "python:validators.py::validate_generate_report",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 189
+      },
+      "to": "python:validators.py::_validate_upload_id"
+    },
+    {
+      "from": "python:validators.py::validate_trigger_analysis",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 184
+      },
+      "to": "python:validators.py::_validate_folder_id"
+    },
+    {
+      "from": "python:validators.py::validate_trigger_analysis",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 185
+      },
+      "to": "python:validators.py::_validate_upload_id"
+    },
+    {
+      "from": "python:validators.py::validate_upload_file",
+      "kind": "calls",
+      "metadata": {
+        "callee": "p.is_absolute",
+        "reason": "local_value"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "validators.py",
+        "line": 136
+      },
+      "to": "python:<external>::<unresolved>.is_absolute"
+    },
+    {
+      "from": "python:validators.py::validate_upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 137
+      },
+      "to": "python:<external>::builtins.ValueError"
+    },
+    {
+      "from": "python:validators.py::validate_upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 135
+      },
+      "to": "python:<external>::pathlib.Path"
+    },
+    {
+      "from": "python:validators.py::validate_upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 134
+      },
+      "to": "python:validators.py::_require_nonempty"
+    },
+    {
+      "from": "python:validators.py::validate_upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 139
+      },
+      "to": "python:validators.py::_validate_folder_id"
+    },
+    {
+      "from": "python:validators.py::validate_upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 141
+      },
+      "to": "python:validators.py::_validate_public"
+    },
+    {
+      "from": "python:validators.py::validate_upload_file",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 140
+      },
+      "to": "python:validators.py::_validate_text"
+    },
+    {
+      "from": "python:validators.py::validate_upload_from_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 153
+      },
+      "to": "python:validators.py::_validate_folder_id"
+    },
+    {
+      "from": "python:validators.py::validate_upload_from_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 155
+      },
+      "to": "python:validators.py::_validate_public"
+    },
+    {
+      "from": "python:validators.py::validate_upload_from_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 152
+      },
+      "to": "python:validators.py::_validate_remote_url"
+    },
+    {
+      "from": "python:validators.py::validate_upload_from_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 154
+      },
+      "to": "python:validators.py::_validate_text"
+    },
+    {
+      "from": "python:validators.py::validate_upload_from_url",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 156
+      },
+      "to": "python:validators.py::_validate_text"
+    },
+    {
+      "from": "python:validators.py::validate_upload_vcs",
+      "kind": "calls",
+      "metadata": {
+        "callee": "_require_nonempty(vcs_type,\"vcs_type\").lower",
+        "reason": "unknown_receiver"
+      },
+      "provenance": "inferred",
+      "site": {
+        "file": "validators.py",
+        "line": 171
+      },
+      "to": "python:<external>::<unresolved>.lower"
+    },
+    {
+      "from": "python:validators.py::validate_upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 173
+      },
+      "to": "python:<external>::builtins.ValueError"
+    },
+    {
+      "from": "python:validators.py::validate_upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 174
+      },
+      "to": "python:<external>::builtins.sorted"
+    },
+    {
+      "from": "python:validators.py::validate_upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 171
+      },
+      "to": "python:validators.py::_require_nonempty"
+    },
+    {
+      "from": "python:validators.py::validate_upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 170
+      },
+      "to": "python:validators.py::_validate_folder_id"
+    },
+    {
+      "from": "python:validators.py::validate_upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 179
+      },
+      "to": "python:validators.py::_validate_public"
+    },
+    {
+      "from": "python:validators.py::validate_upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 169
+      },
+      "to": "python:validators.py::_validate_remote_url"
+    },
+    {
+      "from": "python:validators.py::validate_upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 176
+      },
+      "to": "python:validators.py::_validate_text"
+    },
+    {
+      "from": "python:validators.py::validate_upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 177
+      },
+      "to": "python:validators.py::_validate_text"
+    },
+    {
+      "from": "python:validators.py::validate_upload_vcs",
+      "kind": "calls",
+      "provenance": "static",
+      "site": {
+        "file": "validators.py",
+        "line": 178
+      },
+      "to": "python:validators.py::_validate_text"
+    }
+  ],
+  "nodes": [
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.decode",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.decode",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.elicit",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.elicit",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.get",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.get",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.info",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.info",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.is_absolute",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.is_absolute",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.is_file",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.is_file",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.json",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.json",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.lower",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.lower",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.mkdir",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.mkdir",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.open",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.open",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.post",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.post",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.raise_for_status",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.raise_for_status",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.rstrip",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.rstrip",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.run",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.run",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.strip",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.strip",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.tool",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.tool",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::<unresolved>.write_bytes",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "unresolved"
+      },
+      "name": "<unresolved>.write_bytes",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::builtins.FileNotFoundError",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "builtin"
+      },
+      "name": "builtins.FileNotFoundError",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::builtins.RuntimeError",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "builtin"
+      },
+      "name": "builtins.RuntimeError",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::builtins.ValueError",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "builtin"
+      },
+      "name": "builtins.ValueError",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::builtins.len",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "builtin"
+      },
+      "name": "builtins.len",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::builtins.sorted",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "builtin"
+      },
+      "name": "builtins.sorted",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::builtins.str",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "builtin"
+      },
+      "name": "builtins.str",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::httpx",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "third_party"
+      },
+      "name": "httpx",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::httpx.AsyncClient",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "third_party"
+      },
+      "name": "httpx.AsyncClient",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::json",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "json",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::json.dumps",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "json.dumps",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::logging",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "logging",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::logging.basicConfig",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "logging.basicConfig",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::logging.getLogger",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "logging.getLogger",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::mcp.server.fastmcp",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "third_party"
+      },
+      "name": "mcp.server.fastmcp",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::mcp.server.fastmcp.FastMCP",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "third_party"
+      },
+      "name": "mcp.server.fastmcp.FastMCP",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::os",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "os",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::os.environ.get",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "os.environ.get",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::pathlib",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "pathlib",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::pathlib.Path",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "pathlib.Path",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::pydantic",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "third_party"
+      },
+      "name": "pydantic",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::pydantic.Field",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "third_party"
+      },
+      "name": "pydantic.Field",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::re",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "re",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::re.sub",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "re.sub",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::sys",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "sys",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::typing",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "typing",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::urllib.parse",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "urllib.parse",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": null,
+      "id": "python:<external>::urllib.parse.urlparse",
+      "kind": "external",
+      "language": "python",
+      "metadata": {
+        "category": "stdlib"
+      },
+      "name": "urllib.parse.urlparse",
+      "range": null,
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": "__init__.py",
+      "id": "python:__init__.py",
+      "kind": "file",
+      "language": "python",
+      "metadata": {
+        "module": ""
+      },
+      "name": "__init__.py",
+      "range": {
+        "end": [
+          2,
+          0
+        ],
+        "start": [
+          1,
+          0
+        ]
+      },
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py",
+      "kind": "file",
+      "language": "python",
+      "metadata": {
+        "module": "fossology_client"
+      },
+      "name": "fossology_client.py",
+      "range": {
+        "end": [
+          321,
+          0
+        ],
+        "start": [
+          1,
+          0
+        ]
+      },
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient",
+      "kind": "class",
+      "language": "python",
+      "name": "FossologyClient",
+      "range": {
+        "end": [
+          320,
+          9
+        ],
+        "start": [
+          19,
+          0
+        ]
+      },
+      "signature": "class FossologyClient"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient.__init__",
+      "kind": "function",
+      "language": "python",
+      "name": "__init__",
+      "range": {
+        "end": [
+          42,
+          37
+        ],
+        "start": [
+          22,
+          4
+        ]
+      },
+      "signature": "def __init__(self, base_url: str, token: str, verify_ssl: bool = True) -> None"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient._client",
+      "kind": "function",
+      "language": "python",
+      "name": "_client",
+      "range": {
+        "end": [
+          54,
+          9
+        ],
+        "start": [
+          48,
+          4
+        ]
+      },
+      "signature": "def _client(self) -> httpx.AsyncClient"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient._get",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true
+      },
+      "name": "_get",
+      "range": {
+        "end": [
+          60,
+          27
+        ],
+        "start": [
+          56,
+          4
+        ]
+      },
+      "signature": "async def _get(self, path: str, **kwargs: Any) -> Any"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient._get_raw",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true
+      },
+      "name": "_get_raw",
+      "range": {
+        "end": [
+          72,
+          28
+        ],
+        "start": [
+          68,
+          4
+        ]
+      },
+      "signature": "async def _get_raw(self, path: str, **kwargs: Any) -> bytes"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient._post_json",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true
+      },
+      "name": "_post_json",
+      "range": {
+        "end": [
+          66,
+          27
+        ],
+        "start": [
+          62,
+          4
+        ]
+      },
+      "signature": "async def _post_json(self, path: str, body: dict, **kwargs: Any) -> Any"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient.create_folder",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true
+      },
+      "name": "create_folder",
+      "range": {
+        "end": [
+          101,
+          27
+        ],
+        "start": [
+          82,
+          4
+        ]
+      },
+      "signature": "async def create_folder(self, parent_folder_id: int, folder_name: str, folder_description: str = \"\",) -> dict"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient.download_report",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true
+      },
+      "name": "download_report",
+      "range": {
+        "end": [
+          320,
+          9
+        ],
+        "start": [
+          315,
+          4
+        ]
+      },
+      "signature": "async def download_report(self, report_id: int) -> bytes"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient.generate_report",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true
+      },
+      "name": "generate_report",
+      "range": {
+        "end": [
+          313,
+          56
+        ],
+        "start": [
+          296,
+          4
+        ]
+      },
+      "signature": "async def generate_report(self, upload_id: int, report_format: str = \"spdx2\",) -> dict"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient.get_job",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true
+      },
+      "name": "get_job",
+      "range": {
+        "end": [
+          290,
+          49
+        ],
+        "start": [
+          288,
+          4
+        ]
+      },
+      "signature": "async def get_job(self, job_id: int) -> dict"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient.list_folders",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true
+      },
+      "name": "list_folders",
+      "range": {
+        "end": [
+          80,
+          42
+        ],
+        "start": [
+          78,
+          4
+        ]
+      },
+      "signature": "async def list_folders(self) -> list[dict]"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient.list_jobs",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true
+      },
+      "name": "list_jobs",
+      "range": {
+        "end": [
+          286,
+          54
+        ],
+        "start": [
+          281,
+          4
+        ]
+      },
+      "signature": "async def list_jobs(self, upload_id: int | None = None) -> list[dict]"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient.list_uploads",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true
+      },
+      "name": "list_uploads",
+      "range": {
+        "end": [
+          112,
+          57
+        ],
+        "start": [
+          107,
+          4
+        ]
+      },
+      "signature": "async def list_uploads(self, folder_id: int | None = None) -> list[dict]"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient.trigger_analysis",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true
+      },
+      "name": "trigger_analysis",
+      "range": {
+        "end": [
+          279,
+          27
+        ],
+        "start": [
+          238,
+          4
+        ]
+      },
+      "signature": "async def trigger_analysis(self, folder_id: int, upload_id: int, analysis: dict | None = None, decider: dict | None = None,) -> dict"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient.upload_file",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true
+      },
+      "name": "upload_file",
+      "range": {
+        "end": [
+          154,
+          31
+        ],
+        "start": [
+          114,
+          4
+        ]
+      },
+      "signature": "async def upload_file(self, file_path: str, folder_id: int, upload_description: str = \"\", public: str = \"private\",) -> dict"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient.upload_from_url",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true
+      },
+      "name": "upload_from_url",
+      "range": {
+        "end": [
+          180,
+          54
+        ],
+        "start": [
+          156,
+          4
+        ]
+      },
+      "signature": "async def upload_from_url(self, url: str, folder_id: int, upload_description: str = \"\", public: str = \"private\", url_name: str = \"\",) -> dict"
+    },
+    {
+      "entry_point": false,
+      "file": "fossology_client.py",
+      "id": "python:fossology_client.py::FossologyClient.upload_vcs",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true
+      },
+      "name": "upload_vcs",
+      "range": {
+        "end": [
+          232,
+          54
+        ],
+        "start": [
+          182,
+          4
+        ]
+      },
+      "signature": "async def upload_vcs(self, vcs_url: str, folder_id: int, vcs_type: str = \"git\", vcs_name: str = \"\", vcs_branch: str = \"\", vcs_username: str = \"\", vcs_password: str = \"\", upload_description: str = \"\", public: str = \"private\",) -> dict"
+    },
+    {
+      "entry_point": true,
+      "file": "server.py",
+      "id": "python:server.py",
+      "kind": "file",
+      "language": "python",
+      "metadata": {
+        "entry_reason": "main_block",
+        "main_block_line": 517,
+        "module": "server"
+      },
+      "name": "server.py",
+      "range": {
+        "end": [
+          519,
+          0
+        ],
+        "start": [
+          1,
+          0
+        ]
+      },
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": "server.py",
+      "id": "python:server.py::_UploadConfirmation",
+      "kind": "class",
+      "language": "python",
+      "metadata": {
+        "bases": [
+          "BaseModel"
+        ]
+      },
+      "name": "_UploadConfirmation",
+      "range": {
+        "end": [
+          78,
+          5
+        ],
+        "start": [
+          74,
+          0
+        ]
+      },
+      "signature": "class _UploadConfirmation(BaseModel)"
+    },
+    {
+      "entry_point": false,
+      "file": "server.py",
+      "id": "python:server.py::_file_plan",
+      "kind": "function",
+      "language": "python",
+      "name": "_file_plan",
+      "range": {
+        "end": [
+          124,
+          5
+        ],
+        "start": [
+          113,
+          0
+        ]
+      },
+      "signature": "def _file_plan(file_path: str, folder_id: int, upload_description: str, public: str) -> str"
+    },
+    {
+      "entry_point": false,
+      "file": "server.py",
+      "id": "python:server.py::_fmt",
+      "kind": "function",
+      "language": "python",
+      "name": "_fmt",
+      "range": {
+        "end": [
+          64,
+          49
+        ],
+        "start": [
+          62,
+          0
+        ]
+      },
+      "signature": "def _fmt(obj: Any) -> str"
+    },
+    {
+      "entry_point": false,
+      "file": "server.py",
+      "id": "python:server.py::_get_client",
+      "kind": "function",
+      "language": "python",
+      "name": "_get_client",
+      "range": {
+        "end": [
+          59,
+          76
+        ],
+        "start": [
+          50,
+          0
+        ]
+      },
+      "signature": "def _get_client() -> FossologyClient"
+    },
+    {
+      "entry_point": false,
+      "file": "server.py",
+      "id": "python:server.py::_url_plan",
+      "kind": "function",
+      "language": "python",
+      "name": "_url_plan",
+      "range": {
+        "end": [
+          93,
+          5
+        ],
+        "start": [
+          81,
+          0
+        ]
+      },
+      "signature": "def _url_plan(url: str, url_name: str, folder_id: int, upload_description: str, public: str) -> str"
+    },
+    {
+      "entry_point": false,
+      "file": "server.py",
+      "id": "python:server.py::_vcs_plan",
+      "kind": "function",
+      "language": "python",
+      "name": "_vcs_plan",
+      "range": {
+        "end": [
+          110,
+          5
+        ],
+        "start": [
+          96,
+          0
+        ]
+      },
+      "signature": "def _vcs_plan(vcs_url: str, vcs_type: str, vcs_name: str, vcs_branch: str, folder_id: int, upload_description: str, public: str) -> str"
+    },
+    {
+      "entry_point": true,
+      "file": "server.py",
+      "id": "python:server.py::create_folder",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true,
+        "decorators": [
+          "mcp.tool()"
+        ],
+        "entry_reason": "mcp_handler"
+      },
+      "name": "create_folder",
+      "range": {
+        "end": [
+          169,
+          23
+        ],
+        "start": [
+          147,
+          0
+        ]
+      },
+      "signature": "async def create_folder(parent_folder_id: int, folder_name: str, folder_description: str = \"\",) -> str"
+    },
+    {
+      "entry_point": true,
+      "file": "server.py",
+      "id": "python:server.py::download_report",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true,
+        "decorators": [
+          "mcp.tool()"
+        ],
+        "entry_reason": "mcp_handler"
+      },
+      "name": "download_report",
+      "range": {
+        "end": [
+          504,
+          93
+        ],
+        "start": [
+          475,
+          0
+        ]
+      },
+      "signature": "async def download_report(report_id: int, save_path: str = \"\") -> str"
+    },
+    {
+      "entry_point": true,
+      "file": "server.py",
+      "id": "python:server.py::generate_report",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true,
+        "decorators": [
+          "mcp.tool()"
+        ],
+        "entry_reason": "mcp_handler"
+      },
+      "name": "generate_report",
+      "range": {
+        "end": [
+          472,
+          23
+        ],
+        "start": [
+          447,
+          0
+        ]
+      },
+      "signature": "async def generate_report(upload_id: int, report_format: str = \"spdx2\",) -> str"
+    },
+    {
+      "entry_point": true,
+      "file": "server.py",
+      "id": "python:server.py::get_job_status",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true,
+        "decorators": [
+          "mcp.tool()"
+        ],
+        "entry_reason": "mcp_handler"
+      },
+      "name": "get_job_status",
+      "range": {
+        "end": [
+          439,
+          20
+        ],
+        "start": [
+          425,
+          0
+        ]
+      },
+      "signature": "async def get_job_status(job_id: int) -> str"
+    },
+    {
+      "entry_point": true,
+      "file": "server.py",
+      "id": "python:server.py::list_folders",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true,
+        "decorators": [
+          "mcp.tool()"
+        ],
+        "entry_reason": "mcp_handler"
+      },
+      "name": "list_folders",
+      "range": {
+        "end": [
+          144,
+          24
+        ],
+        "start": [
+          132,
+          0
+        ]
+      },
+      "signature": "async def list_folders() -> str"
+    },
+    {
+      "entry_point": true,
+      "file": "server.py",
+      "id": "python:server.py::list_jobs",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true,
+        "decorators": [
+          "mcp.tool()"
+        ],
+        "entry_reason": "mcp_handler"
+      },
+      "name": "list_jobs",
+      "range": {
+        "end": [
+          422,
+          21
+        ],
+        "start": [
+          409,
+          0
+        ]
+      },
+      "signature": "async def list_jobs(upload_id: int | None = None) -> str"
+    },
+    {
+      "entry_point": true,
+      "file": "server.py",
+      "id": "python:server.py::list_uploads",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true,
+        "decorators": [
+          "mcp.tool()"
+        ],
+        "entry_reason": "mcp_handler"
+      },
+      "name": "list_uploads",
+      "range": {
+        "end": [
+          190,
+          24
+        ],
+        "start": [
+          177,
+          0
+        ]
+      },
+      "signature": "async def list_uploads(folder_id: int | None = None) -> str"
+    },
+    {
+      "entry_point": false,
+      "file": "server.py",
+      "id": "python:server.py::main",
+      "kind": "function",
+      "language": "python",
+      "name": "main",
+      "range": {
+        "end": [
+          514,
+          30
+        ],
+        "start": [
+          512,
+          0
+        ]
+      },
+      "signature": "def main() -> None"
+    },
+    {
+      "entry_point": true,
+      "file": "server.py",
+      "id": "python:server.py::trigger_analysis",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true,
+        "decorators": [
+          "mcp.tool()"
+        ],
+        "entry_reason": "mcp_handler"
+      },
+      "name": "trigger_analysis",
+      "range": {
+        "end": [
+          406,
+          23
+        ],
+        "start": [
+          350,
+          0
+        ]
+      },
+      "signature": "async def trigger_analysis(folder_id: int, upload_id: int, enable_copyright: bool = True, enable_ecc: bool = True, enable_mime: bool = True, enable_monk: bool = True, enable_nomos: bool = True, enable_ojo: bool = True, enable_packages: bool = True,) -> str"
+    },
+    {
+      "entry_point": true,
+      "file": "server.py",
+      "id": "python:server.py::upload_file",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true,
+        "decorators": [
+          "mcp.tool()"
+        ],
+        "entry_reason": "mcp_handler"
+      },
+      "name": "upload_file",
+      "range": {
+        "end": [
+          232,
+          25
+        ],
+        "start": [
+          193,
+          0
+        ]
+      },
+      "signature": "async def upload_file(file_path: str, folder_id: int, upload_description: str = \"\", public: str = \"private\", ctx: Context = None,) -> str"
+    },
+    {
+      "entry_point": true,
+      "file": "server.py",
+      "id": "python:server.py::upload_from_url",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true,
+        "decorators": [
+          "mcp.tool()"
+        ],
+        "entry_reason": "mcp_handler"
+      },
+      "name": "upload_from_url",
+      "range": {
+        "end": [
+          279,
+          25
+        ],
+        "start": [
+          235,
+          0
+        ]
+      },
+      "signature": "async def upload_from_url(url: str, folder_id: int, upload_description: str = \"\", public: str = \"private\", url_name: str = \"\", ctx: Context = None,) -> str"
+    },
+    {
+      "entry_point": true,
+      "file": "server.py",
+      "id": "python:server.py::upload_vcs",
+      "kind": "function",
+      "language": "python",
+      "metadata": {
+        "async": true,
+        "decorators": [
+          "mcp.tool()"
+        ],
+        "entry_reason": "mcp_handler"
+      },
+      "name": "upload_vcs",
+      "range": {
+        "end": [
+          342,
+          25
+        ],
+        "start": [
+          282,
+          0
+        ]
+      },
+      "signature": "async def upload_vcs(vcs_url: str, folder_id: int, vcs_type: str = \"git\", vcs_name: str = \"\", vcs_branch: str = \"\", vcs_username: str = \"\", vcs_password: str = \"\", upload_description: str = \"\", public: str = \"private\", ctx: Context = None,) -> str"
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py",
+      "kind": "file",
+      "language": "python",
+      "metadata": {
+        "module": "validators"
+      },
+      "name": "validators.py",
+      "range": {
+        "end": [
+          202,
+          0
+        ],
+        "start": [
+          1,
+          0
+        ]
+      },
+      "signature": null
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py::_check_len",
+      "kind": "function",
+      "language": "python",
+      "name": "_check_len",
+      "range": {
+        "end": [
+          49,
+          9
+        ],
+        "start": [
+          45,
+          0
+        ]
+      },
+      "signature": "def _check_len(value: str, field: str, max_len: int) -> None"
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py::_require_nonempty",
+      "kind": "function",
+      "language": "python",
+      "name": "_require_nonempty",
+      "range": {
+        "end": [
+          42,
+          16
+        ],
+        "start": [
+          37,
+          0
+        ]
+      },
+      "signature": "def _require_nonempty(value: str, field: str) -> str"
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py::_validate_folder_id",
+      "kind": "function",
+      "language": "python",
+      "name": "_validate_folder_id",
+      "range": {
+        "end": [
+          88,
+          85
+        ],
+        "start": [
+          86,
+          0
+        ]
+      },
+      "signature": "def _validate_folder_id(folder_id: int) -> None"
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py::_validate_public",
+      "kind": "function",
+      "language": "python",
+      "name": "_validate_public",
+      "range": {
+        "end": [
+          102,
+          17
+        ],
+        "start": [
+          96,
+          0
+        ]
+      },
+      "signature": "def _validate_public(public: str) -> str"
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py::_validate_remote_url",
+      "kind": "function",
+      "language": "python",
+      "name": "_validate_remote_url",
+      "range": {
+        "end": [
+          83,
+          14
+        ],
+        "start": [
+          52,
+          0
+        ]
+      },
+      "signature": "def _validate_remote_url(url: str, field: str = \"url\") -> str"
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py::_validate_text",
+      "kind": "function",
+      "language": "python",
+      "name": "_validate_text",
+      "range": {
+        "end": [
+          109,
+          16
+        ],
+        "start": [
+          105,
+          0
+        ]
+      },
+      "signature": "def _validate_text(value: str, field: str, max_len: int) -> str"
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py::_validate_upload_id",
+      "kind": "function",
+      "language": "python",
+      "name": "_validate_upload_id",
+      "range": {
+        "end": [
+          93,
+          85
+        ],
+        "start": [
+          91,
+          0
+        ]
+      },
+      "signature": "def _validate_upload_id(upload_id: int) -> None"
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py::validate_create_folder",
+      "kind": "function",
+      "language": "python",
+      "name": "validate_create_folder",
+      "range": {
+        "end": [
+          125,
+          60
+        ],
+        "start": [
+          116,
+          0
+        ]
+      },
+      "signature": "def validate_create_folder(parent_folder_id: int, folder_name: str, folder_description: str,) -> tuple[int, str, str]"
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py::validate_download_report",
+      "kind": "function",
+      "language": "python",
+      "name": "validate_download_report",
+      "range": {
+        "end": [
+          201,
+          85
+        ],
+        "start": [
+          199,
+          0
+        ]
+      },
+      "signature": "def validate_download_report(report_id: int) -> None"
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py::validate_generate_report",
+      "kind": "function",
+      "language": "python",
+      "name": "validate_generate_report",
+      "range": {
+        "end": [
+          196,
+          35
+        ],
+        "start": [
+          188,
+          0
+        ]
+      },
+      "signature": "def validate_generate_report(upload_id: int, report_format: str) -> tuple[int, str]"
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py::validate_trigger_analysis",
+      "kind": "function",
+      "language": "python",
+      "name": "validate_trigger_analysis",
+      "range": {
+        "end": [
+          185,
+          34
+        ],
+        "start": [
+          183,
+          0
+        ]
+      },
+      "signature": "def validate_trigger_analysis(folder_id: int, upload_id: int) -> None"
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py::validate_upload_file",
+      "kind": "function",
+      "language": "python",
+      "name": "validate_upload_file",
+      "range": {
+        "end": [
+          142,
+          59
+        ],
+        "start": [
+          128,
+          0
+        ]
+      },
+      "signature": "def validate_upload_file(file_path: str, folder_id: int, upload_description: str, public: str,) -> tuple[str, int, str, str]"
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py::validate_upload_from_url",
+      "kind": "function",
+      "language": "python",
+      "name": "validate_upload_from_url",
+      "range": {
+        "end": [
+          157,
+          63
+        ],
+        "start": [
+          145,
+          0
+        ]
+      },
+      "signature": "def validate_upload_from_url(url: str, folder_id: int, upload_description: str, public: str, url_name: str,) -> tuple[str, int, str, str, str]"
+    },
+    {
+      "entry_point": false,
+      "file": "validators.py",
+      "id": "python:validators.py::validate_upload_vcs",
+      "kind": "function",
+      "language": "python",
+      "name": "validate_upload_vcs",
+      "range": {
+        "end": [
+          180,
+          89
+        ],
+        "start": [
+          160,
+          0
+        ]
+      },
+      "signature": "def validate_upload_vcs(vcs_url: str, folder_id: int, vcs_type: str, vcs_name: str, vcs_branch: str, upload_description: str, public: str,) -> tuple[str, int, str, str, str, str, str]"
+    }
+  ],
+  "project": {
+    "languages": [
+      "python"
+    ],
+    "root": "C:/Users/z0053ehe/OneDrive - Siemens AG/Ajay_projects/trace-mind/fossology_mcp"
+  },
+  "schema_version": "0.1"
+}
