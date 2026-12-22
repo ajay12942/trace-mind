@@ -1,15 +1,5 @@
 # CodeMind: system design walkthrough
 
-A 5–6 minute walkthrough of CodeMind's architecture, components and data flows, with links into the source code. Diagrams are Mermaid and render on GitHub and in VS Code's Markdown preview.
-
-| Time | Section |
-| --- | --- |
-| 0:00–0:30 | [1. What CodeMind is, in one picture](#1-what-codemind-is-in-one-picture) |
-| 0:30–2:00 | [2. Architecture: four processes, one graph](#2-architecture-four-processes-one-graph) |
-| 2:00–4:30 | [3. Data flows](#3-data-flows) |
-| 4:30–5:30 | [4. Design decisions and trade-offs](#4-design-decisions-and-trade-offs) |
-| 5:30–6:00 | [5. Limits and what comes next](#5-limits-and-what-comes-next) |
-
 ---
 
 ## 1. What CodeMind is, in one picture

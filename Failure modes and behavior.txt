@@ -1,0 +1,13 @@
+Failure modes and behavior
+
+1. Parsing and input failures. Syntax errors are common in debugging scenarios, so a file CodeMind can't parse is an expected case. CodeMind skips that file, flags it as unparsed and still indexes the rest of the repo. Dynamic imports, monkey patching and decorators can't be resolved by static analysis, so some edges will be missing from the graph. These are marked as unresolved instead of presented as complete.
+
+2. Language support limits. Only the Python adapter is fully supported today. There is a makeshift, basic-level handling for TypeScript and HTML, which exists only to lay the groundwork for multi-language support and its edge cases later. It is not reliable yet. For unsupported languages, CodeMind says so and gives no lineage, so the agent reads those files directly.
+
+3. Error-to-code mapping failures. Mapping can fail right now in several ways. Errors may not be identifiable or matchable to code. Chained or multiple exceptions make the entry point unclear. Different working conditions, such as a different working directory, paths or environment, make tracking harder. CodeMind maps the frames that match, lists the unmapped ones separately, and returns "no error signal" instead of guessing when there is no traceback.
+
+4. MCP server failure. The MCP server can crash, time out or disconnect in VS Code. Because CodeMind is read-only and holds no write state, nothing gets corrupted. The tool call fails and the agent falls back to its native exploration, so the worst case is that the agent loses CodeMind's help.
+
+5. Wrong or misleading lineage. Lineage can sometimes be wrong or misleading, and this is the highest-risk case because it can send the agent the wrong way. Every lineage entry therefore carries file and line evidence so the agent can verify it, and uncertain entries are flagged as unresolved instead of stated with confidence.
+
+6. Known issues backlog. There are many known bugs and gaps that will be cleared out over time, in phases and not all at once. Items deferred by design include task-driven retrieval, impact analysis, more languages, runtime debugging and file watching.
