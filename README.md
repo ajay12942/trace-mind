@@ -6,6 +6,66 @@ It runs locally and never executes the code it analyses.
 
 > **Status:** proof of concept. Only Python projects are analysed today.
 
+![CodeMind application map of a real MCP server project](codemind/docs/screenshots/step2/foss-expanded.png)
+
+## Screenshots
+
+**Explore the code.** Click a function to open its source, with its callers and callees. Solid edges are confirmed from the code; dashed orange edges are inferred, and each one says why.
+
+![Source explorer with callers and callees](codemind/docs/screenshots/step3/sample-function.png)
+
+**Map an error.** Paste a traceback, and every frame is matched to a function with a certainty badge. The call path is drawn on the map, and a small code slice is built around it.
+
+![Error tab mapping a traceback onto the map](codemind/docs/screenshots/phase3/sample-slice-overlay.png)
+
+**See what an AI agent was given.** The Agent tab logs every tool call, its size, and the exact text the agent received. The functions it saw are highlighted on the map.
+
+![Agent tab and Context Inspector](codemind/docs/screenshots/phase4/agent-5-inspector.png)
+
+More screenshots are in [codemind/docs/screenshots/](codemind/docs/screenshots/).
+
+## Architecture
+
+```mermaid
+flowchart LR
+    DEV["Developer<br/>browser"]
+    AGENT["AI agent<br/>Claude Code or any MCP client"]
+    REPO[("Your project<br/>read only")]
+
+    subgraph CLI["CLI · Python"]
+        ADAPT["Language adapter<br/>tree-sitter"] --> BUILD["Graph builder"] --> GRAPH[("graph.json")]
+    end
+
+    subgraph SERVER["Workspace server · Rust · 127.0.0.1"]
+        API["API + security checks"]
+        UI["React map"]
+    end
+
+    subgraph WORKER["Context worker · Python"]
+        CE["Error mapping<br/>slices · retrieval"]
+        AS["Agent tools<br/>bundles · sessions"]
+    end
+
+    BRIDGE["MCP bridge<br/>codemind serve-agent"]
+
+    REPO -->|parse| ADAPT
+    GRAPH --> API
+    GRAPH --> CE
+    DEV <-->|HTTP| API
+    API --> UI
+    API <-->|"JSON over stdin/stdout"| CE
+    API <--> AS
+    AGENT <-->|"MCP over stdio"| BRIDGE
+    BRIDGE <-->|"HTTP + token"| API
+```
+
+1. **CLI** parses the project with tree-sitter (it never imports or runs it) and builds one language-neutral graph of files, functions, calls and imports.
+2. **Workspace server** (Rust) serves the map and API on localhost only, and checks every request.
+3. **Context worker** (Python) handles error mapping, code slices and the agent tools.
+4. **MCP bridge** connects an AI agent to the same server, so every call it makes is logged in the Agent tab.
+
+The full design, with data flows and trade-offs, is in [CodeMind system design.md](CodeMind%20system%20design.md).
+
 ## Prerequisites
 
 - [Python 3.11+](https://www.python.org/downloads/)
